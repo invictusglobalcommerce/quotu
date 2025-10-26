@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quotu — Your Quotes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --primary: #f95188;
+      --primary-dark: #e63d73;
+      --primary-light: #ff6a9d;
+      --white: #ffffff;
+      --black: #1a1a1a;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .primary-gradient { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); }
+    .quotu-shadow { box-shadow: 0 8px 30px rgba(249,81,136,.12); }
+    /* iOS-style toggle */
+    .toggle-input{ -webkit-appearance:none; appearance:none; width:44px; height:26px; background:#e5e7eb; border-radius:9999px; position:relative; outline:none; border:2px solid #e5e7eb; transition:all .2s ease }
+    .toggle-input::after{ content:''; position:absolute; top:2px; left:2px; width:20px; height:20px; background:#fff; border-radius:9999px; box-shadow:0 1px 2px rgba(0,0,0,.15); transition:transform .2s ease }
+    .toggle-input:checked{ background:var(--primary); border-color:var(--primary) }
+    .toggle-input:checked::after{ transform:translateX(18px) }
+    .toggle-input:focus-visible{ box-shadow:0 0 0 3px rgba(249,81,136,.25) }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 antialiased">
+  <script>(function(){if(window.__DEV_BAR)return;window.__DEV_BAR=true;var b=document.createElement('div');b.style.cssText='position:fixed;top:0;left:0;right:0;background:#111827;color:#fff;padding:6px 10px;font-size:12px;z-index:5000;display:flex;gap:12px;align-items:center';b.innerHTML='<strong style="color:#fff">Dev:</strong> <a href="index.html" style="color:#f95188;text-decoration:none">Dashboard</a> | <a href="brand-admin.html" style="color:#f95188;text-decoration:none">Brand Admin</a> | <a href="brands.html" style="color:#f95188;text-decoration:none">Brands</a> | <a href="client.html" style="color:#f95188;text-decoration:none">Client</a> | <a href="email.html" style="color:#f95188;text-decoration:none">Email</a> | <a href="partners.html" style="color:#f95188;text-decoration:none">Partners</a> | <a href="pricing.html" style="color:#f95188;text-decoration:none">Pricing</a> | <a href="b2c.html" style="color:#f95188;text-decoration:none">B2C</a>';document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(b);});})();</script>
+
+  <!-- Shared Header (from B2C) -->
+  <div id="shared-header"></div>
+
+  <!-- Main -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" style="margin-top: 128px;">
+    <div class="mb-6">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-black tracking-tight" style="letter-spacing: -1px; color: var(--black);">Your quotes</h1>
+        </div>
+        <button id="clientAdminBtn" class="flex items-center gap-2 px-6 py-3 bg-white border-2 border-gray-300 hover:bg-gray-50 text-gray-700 text-sm font-semibold rounded-full transition-all duration-300 hover-lift">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+          <span>Settings</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="relative w-full mb-6">
+      <input id="searchInput" type="text" placeholder="Search by brands, professionals, address or items featured…" class="w-full px-4 py-3 pl-11 bg-white border-2 border-gray-200 rounded-2xl text-sm placeholder-gray-400 focus:outline-none transition-all duration-300"/>
+      <i data-lucide="search" class="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+    </div>
+
+    <!-- Filters & Sort -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4 sm:mb-6">
+      <div class="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0">
+        <button data-filter="all" class="filter-chip px-4 sm:px-5 py-2.5 text-white text-xs sm:text-sm font-bold rounded-full whitespace-nowrap shadow-md hover:shadow-lg transition-all duration-300 primary-gradient">All</button>
+        <button data-filter="active" class="filter-chip px-4 sm:px-5 py-2.5 bg-white border-2 border-gray-200 text-gray-700 hover:bg-gray-50 text-xs sm:text-sm font-semibold rounded-full whitespace-nowrap transition-all duration-300 hover:border-gray-300">Active</button>
+        <button data-filter="draft" class="filter-chip px-4 sm:px-5 py-2.5 bg-white border-2 border-gray-200 text-gray-700 hover:bg-gray-50 text-xs sm:text-sm font-semibold rounded-full whitespace-nowrap transition-all duration-300 hover:border-gray-300">Draft</button>
+        <button data-filter="awaiting" class="filter-chip px-4 sm:px-5 py-2.5 bg-white border-2 border-gray-200 text-gray-700 hover:bg-gray-50 text-xs sm:text-sm font-semibold rounded-full whitespace-nowrap transition-all duration-300 hover:border-gray-300">Awaiting</button>
+        <button data-filter="completed" class="filter-chip px-4 sm:px-5 py-2.5 bg-white border-2 border-gray-200 text-gray-700 hover:bg-gray-50 text-xs sm:text-sm font-semibold rounded-full whitespace-nowrap transition-all duration-300 hover:border-gray-300">Completed</button>
+        <button data-filter="archived" class="filter-chip px-4 sm:px-5 py-2.5 bg-white border-2 border-gray-200 text-gray-700 hover:bg-gray-50 text-xs sm:text-sm font-semibold rounded-full whitespace-nowrap transition-all duration-300 hover:border-gray-300">Archived</button>
+        <button data-filter="rejected" class="filter-chip px-4 sm:px-5 py-2.5 bg-white border-2 border-gray-200 text-gray-700 hover:bg-gray-50 text-xs sm:text-sm font-semibold rounded-full whitespace-nowrap transition-all duration-300 hover:border-gray-300">Rejected</button>
+      </div>
+      <div class="flex items-center gap-2 px-4 sm:px-0">
+        <label class="text-xs font-bold text-gray-700 whitespace-nowrap">Sort by:</label>
+        <select id="sortBy" class="px-4 py-2.5 bg-white border-2 border-gray-200 rounded-xl text-xs sm:text-sm font-semibold text-gray-700 focus:outline-none cursor-pointer hover:border-gray-300 transition-all duration-300">
+          <option value="date">Date Updated</option>
+          <option value="value">Value</option>
+          <option value="customer">Customer (A-Z)</option>
+          <option value="project">Project (A-Z)</option>
+          <option value="expiry">Expiry Date</option>
+          <option value="status">Status</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Quotes Grid (stripped) -->
+    <div id="clientProjectsGrid" class="grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-6"></div>
+  </div>
+
+  <!-- Shared Footer (from B2C) -->
+  <div id="shared-footer"></div>
+
+  <!-- Account Settings Modal -->
+  <div id="clientAdminModal" class="hidden fixed inset-0 z-50 items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+    <div class="relative bg-white w-full max-w-2xl rounded-3xl shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="sticky top-0 bg-white p-4 sm:p-6 border-b border-gray-100 flex items-center justify-between rounded-t-3xl z-10">
+        <div class="flex items-center gap-3">
+          <div class="p-2.5 rounded-2xl border-2" style="background-color: #fff0f5; border-color: var(--primary);">
+            <i data-lucide="settings" class="w-5 h-5" style="color: var(--primary);"></i>
+          </div>
+          <h3 class="text-lg font-black tracking-tight">Account Settings</h3>
+        </div>
+        <button id="closeClientAdmin" class="p-2 rounded-xl hover:bg-gray-50 transition-all duration-300">
+          <i data-lucide="x" class="w-5 h-5 text-gray-700"></i>
+        </button>
+      </div>
+      <div class="p-4 sm:p-6 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="text-xs font-bold text-gray-700 mb-2 block">Phone number</label>
+            <input id="prefPhone" type="tel" placeholder="e.g., +44 7700 900123" class="w-full px-4 py-3 bg-white border-2 border-gray-200 rounded-xl text-sm focus:outline-none transition-all duration-300"/>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-gray-700 mb-2 block">Notification frequency</label>
+            <select id="prefFrequency" class="w-full px-4 py-3 bg-white border-2 border-gray-200 rounded-xl text-sm focus:outline-none transition-all duration-300">
+              <option value="never">Never</option>
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+              <option value="immediate">Immediate (important only)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <p class="text-xs font-bold text-gray-700">Notification channels</p>
+            <label class="flex items-center justify-between gap-2 p-3 border-2 border-gray-200 rounded-2xl">
+              <span class="text-sm font-medium text-gray-800">Email</span>
+              <input id="prefEmailOptIn" type="checkbox" class="toggle-input"/>
+            </label>
+            <label class="flex items-center justify-between gap-2 p-3 border-2 border-gray-200 rounded-2xl">
+              <span class="text-sm font-medium text-gray-800">SMS & WhatsApp</span>
+              <input id="prefSmsOptIn" type="checkbox" class="toggle-input"/>
+            </label>
+          </div>
+          <div class="space-y-2">
+            <p class="text-xs font-bold text-gray-700">Notify me about</p>
+            <label class="flex items-center justify-between gap-2 p-3 border-2 border-gray-200 rounded-2xl">
+              <span class="text-sm font-medium text-gray-800">Quote expiry reminders</span>
+              <input id="prefNotifyExpiry" type="checkbox" class="toggle-input"/>
+            </label>
+            <label class="flex items-center justify-between gap-2 p-3 border-2 border-gray-200 rounded-2xl">
+              <span class="text-sm font-medium text-gray-800">Price changes</span>
+              <input id="prefNotifyPriceChange" type="checkbox" class="toggle-input"/>
+            </label>
+            <label class="flex items-center justify-between gap-2 p-3 border-2 border-gray-200 rounded-2xl">
+              <span class="text-sm font-medium text-gray-800">Stock updates</span>
+              <input id="prefNotifyStock" type="checkbox" class="toggle-input"/>
+            </label>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button id="saveClientPrefs" class="flex-1 flex items-center justify-center gap-2 px-6 py-3 text-white text-sm font-bold rounded-full transition-all duration-300 primary-gradient">
+            <i data-lucide="save" class="w-4 h-4"></i>
+            <span>Save preferences</span>
+          </button>
+          <button id="deleteClientAccount" class="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-white border-2 border-red-300 hover:bg-red-50 text-red-700 text-sm font-bold rounded-full transition-all duration-300">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+            <span>Delete account</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function formatCurrency(value) {
+      try { return new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(value || 0); } catch(e) { return '£' + (value||0).toFixed(2); }
+    }
+
+    let activeFilter = 'all';
+
+    const demoProjects = [
+      {
+        id: 'c1',
+        title: 'Bel Air Residence — Bathroom Suite',
+        customer: 'Nick Raymond',
+        updatedAt: new Date(Date.now() - 2*24*60*60*1000).toISOString(),
+        expiryDate: new Date(Date.now() + 12*24*60*60*1000).toISOString(),
+        retailTotal: 6240,
+        tradeTotal: 5200,
+        customerPrice: 4680,
+        status: 'awaiting',
+        code: 'ee3131',
+        partner: 'Kelly Parker',
+        brandLogo: 'baked.webp',
+        imageUrl: 'https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=1200&auto=format&fit=crop&q=60'
+      },
+      {
+        id: 'c2',
+        title: 'Soho Gallery — Hallway & WC',
+        customer: 'Kelly Parker',
+        updatedAt: new Date(Date.now() - 5*24*60*60*1000).toISOString(),
+        expiryDate: new Date(Date.now() + 9*24*60*60*1000).toISOString(),
+        retailTotal: 3420,
+        tradeTotal: 2950,
+        customerPrice: 2890,
+        status: 'active',
+        code: 'a4c9ff',
+        partner: 'Kelly Parker',
+        brandLogo: 'baked.webp',
+        imageUrl: 'https://images.unsplash.com/photo-1554995207-c18c203602cb?w=1200&auto=format&fit=crop&q=60'
+      },
+      {
+        id: 'c3',
+        title: 'Lakeside Retreat — Kitchen Tiles',
+        customer: 'Alex Johnson',
+        updatedAt: new Date(Date.now() - 9*24*60*60*1000).toISOString(),
+        expiryDate: new Date(Date.now() + 3*24*60*60*1000).toISOString(),
+        retailTotal: 1490,
+        tradeTotal: 1290,
+        customerPrice: 1245,
+        status: 'completed',
+        code: '33cc66',
+        partner: 'Alex Johnson',
+        brandLogo: 'baked.webp',
+        imageUrl: 'https://images.unsplash.com/photo-1621619856624-42fd193a0661?w=1080&q=80'
+      }
+    ];
+
+    function renderClientCard(p) {
+      const expiry = new Date(p.expiryDate);
+      const updated = new Date(p.updatedAt);
+      const wrapper = document.createElement('div');
+      wrapper.className = 'project-card border-2 border-gray-200 rounded-3xl overflow-hidden bg-white hover:shadow-xl transition-all duration-300 quotu-shadow' + (p.pinned ? ' ring-2' : '');
+      wrapper.innerHTML = `
+        <div class="relative w-full h-40 bg-gray-100">
+          <img src="${p.imageUrl}" alt="Project" class="absolute inset-0 w-full h-full object-cover"/>
+          <div class="absolute top-3 left-3 px-2.5 py-1 text-xs font-bold rounded-full bg-white/90 border border-gray-200 text-gray-700">${statusLabel(p.status)}</div>
+        </div>
+        <div class="p-4 sm:p-5">
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <h3 class="text-base sm:text-lg font-black text-gray-900 leading-tight">${p.title}</h3>
+            <span class="text-sm font-bold" style="color: var(--primary);">${formatCurrency(p.customerPrice)}</span>
+          </div>
+          <div class="flex items-center gap-2 mb-2">
+            <img src="${p.brandLogo}" alt="Brand" class="h-5 w-5 rounded-full object-contain bg-white border border-gray-200"/>
+            <span class="text-xs font-semibold text-gray-800">Baked Tiles × ${p.partner}</span>
+          </div>
+          <div class="flex items-center justify-between text-xs text-gray-600 mb-3">
+            <span>Updated ${updated.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })}</span>
+            <a class="font-semibold hover:underline" style="color: var(--primary);" href="b2c.html">quotu.com/${(p.code||'').toLowerCase()}</a>
+          </div>
+          <div class="grid grid-cols-3 gap-2 mb-3">
+            <div class="text-center p-2 bg-white border-2 border-gray-200 rounded-xl">
+              <p class="text-[10px] text-gray-500 font-bold">Retail</p>
+              <p class="text-sm font-black text-gray-900">${formatCurrency(p.retailTotal)}</p>
+            </div>
+            <div class="text-center p-2 rounded-xl" style="background-color: #fff0f5; border: 2px solid var(--primary);">
+              <p class="text-[10px] font-bold" style="color: var(--primary);">Saving</p>
+              <p class="text-sm font-black" style="color: var(--primary);">${formatCurrency(Math.max(0, (p.retailTotal||0) - (p.customerPrice||0)))}</p>
+            </div>
+            <div class="text-center p-2 bg-gray-50 border-2 border-gray-200 rounded-xl">
+              <p class="text-[10px] text-gray-700 font-bold">Your price</p>
+              <p class="text-sm font-black text-gray-900">${formatCurrency(p.customerPrice)}</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-2">
+            <button class="action-refresh flex items-center justify-center gap-1.5 px-3 py-3 bg-white border-2 border-gray-200 hover:bg-gray-50 text-gray-800 text-sm font-bold rounded-full transition-all duration-300 hover-lift" data-project-id="${p.id}">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+              <span>Request Refresh</span>
+            </button>
+            <button class="action-print flex items-center justify-center gap-1.5 px-3 py-3 bg-white border-2 border-gray-200 hover:bg-gray-50 text-gray-800 text-sm font-bold rounded-full transition-all duration-300 hover-lift" data-project-id="${p.id}">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span>Print</span>
+            </button>
+            <button class="action-pdf flex items-center justify-center gap-1.5 px-3 py-3 bg-white border-2 border-gray-200 hover:bg-gray-50 text-gray-800 text-sm font-bold rounded-full transition-all duration-300 hover-lift" data-project-id="${p.id}">
+              <i data-lucide="file-down" class="w-4 h-4"></i>
+              <span>PDF</span>
+            </button>
+            <button class="action-qr flex items-center justify-center gap-1.5 px-3 py-3 bg-white border-2 border-gray-200 hover:bg-gray-50 text-gray-800 text-sm font-bold rounded-full transition-all duration-300 hover-lift" data-project-id="${p.id}">
+              <i data-lucide="qr-code" class="w-4 h-4"></i>
+              <span>QR</span>
+            </button>
+            <button class="action-load-cart flex items-center justify-center gap-1.5 px-3 py-3 bg-white border-2 border-gray-200 hover:bg-gray-50 text-gray-800 text-sm font-bold rounded-full transition-all duration-300 hover-lift" data-project-id="${p.id}">
+              <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+              <span>Load to Cart</span>
+            </button>
+            <button class="action-pin flex items-center justify-center gap-1.5 px-3 py-3 bg-white border-2 border-gray-200 hover:bg-gray-50 text-gray-800 text-sm font-bold rounded-full transition-all duration-300 hover-lift" data-project-id="${p.id}">
+              <i data-lucide="pin" class="w-4 h-4"></i>
+              <span>Pin</span>
+            </button>
+            <button class="action-delete flex items-center justify-center gap-1.5 px-3 py-3 bg-white border-2 border-gray-200 hover:bg-gray-50 text-gray-800 text-sm font-bold rounded-full transition-all duration-300 hover-lift" data-project-id="${p.id}">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+              <span>Delete</span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between text-xs mb-3">
+            <div class="text-gray-600">Expires <span class="font-semibold">${expiry.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</span></div>
+          </div>
+          <a href="b2c.html" class="w-full flex items-center justify-center gap-2 px-6 py-3 text-white text-sm font-bold rounded-full transition-all duration-300 primary-gradient hover-lift quotu-shadow">Retrieve quote</a>
+        </div>
+      `;
+      return wrapper;
+    }
+
+    function statusLabel(code) {
+      const map = { active: 'Active', draft: 'Draft', awaiting: 'Awaiting', completed: 'Completed', archived: 'Archived', rejected: 'Rejected' };
+      return map[code] || code;
+    }
+
+    function sortProjects(list, sortBy) {
+      return [...list].sort((a,b) => {
+        switch(sortBy) {
+          case 'date': return new Date(b.updatedAt) - new Date(a.updatedAt);
+          case 'value': return (b.customerPrice||0) - (a.customerPrice||0);
+          case 'customer': return (a.customer||'').localeCompare(b.customer||'');
+          case 'project': return (a.title||'').localeCompare(b.title||'');
+          case 'expiry': return new Date(a.expiryDate||0) - new Date(b.expiryDate||0);
+          case 'status': {
+            const order = { active:1, awaiting:2, draft:3, completed:4, archived:5, rejected:6 };
+            return (order[a.status]||99) - (order[b.status]||99);
+          }
+          default: return 0;
+        }
+      });
+    }
+
+    function renderClientProjects() {
+      const grid = document.getElementById('clientProjectsGrid');
+      grid.innerHTML = '';
+      const q = (document.getElementById('searchInput').value || '').toLowerCase();
+      const sortBy = document.getElementById('sortBy')?.value || 'date';
+      let list = demoProjects.filter(p =>
+        (!q || p.title.toLowerCase().includes(q) || (p.customer||'').toLowerCase().includes(q)) &&
+        (activeFilter === 'all' ? true : p.status === activeFilter)
+      );
+      list = sortProjects(list, sortBy);
+      list.forEach(p => grid.appendChild(renderClientCard(p)));
+      lucide.createIcons();
+      bindCardActions();
+      setIconStroke(1.5);
+    }
+
+    function bindFilters() {
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('primary-gradient','text-white'));
+          document.querySelectorAll('.filter-chip').forEach(b => b.classList.add('bg-white','border-2','border-gray-200','text-gray-700'));
+          activeFilter = btn.dataset.filter;
+          btn.classList.remove('bg-white','border-2','border-gray-200','text-gray-700');
+          btn.classList.add('primary-gradient','text-white');
+          renderClientProjects();
+        });
+      });
+    }
+
+    function bindCardActions() {
+      document.querySelectorAll('.action-refresh').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.projectId;
+          const p = demoProjects.find(x => x.id === id);
+          const old = p.customerPrice;
+          const next = Math.round(old * (0.95 + Math.random()*0.1));
+          const newExpiry = new Date(Date.now() + 7*24*60*60*1000);
+          if (confirm(`Refresh quote?\n\nFrom: ${formatCurrency(old)}\nTo: ${formatCurrency(next)}\n\nValid until: ${newExpiry.toLocaleDateString('en-GB',{ day:'numeric', month:'short', year:'numeric' })}`)) {
+            p.customerPrice = next;
+            p.expiryDate = newExpiry.toISOString();
+            p.updatedAt = new Date().toISOString();
+            alert('Quote refreshed');
+            renderClientProjects();
+          }
+        });
+      });
+
+      document.querySelectorAll('.action-print').forEach(btn => {
+        btn.addEventListener('click', () => window.print());
+      });
+
+      document.querySelectorAll('.action-pdf').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.projectId;
+          const p = demoProjects.find(x => x.id === id);
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF();
+          doc.setFontSize(16);
+          doc.text('Quote Summary', 20, 20);
+          doc.setFontSize(12);
+          doc.text(`Project: ${p.title}`, 20, 32);
+          doc.text(`Code: quotu.com/${(p.code||'').toLowerCase()}`, 20, 40);
+          doc.text(`Retail: ${formatCurrency(p.retailTotal)}`, 20, 48);
+          doc.text(`Saving: ${formatCurrency(Math.max(0,(p.retailTotal||0)-(p.customerPrice||0)))}`, 20, 56);
+          doc.text(`Your price: ${formatCurrency(p.customerPrice)}`, 20, 64);
+          doc.save(`${(p.title||'quote').replace(/[^a-z0-9]+/gi,'-')}.pdf`);
+        });
+      });
+
+      document.querySelectorAll('.action-qr').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.projectId;
+          const p = demoProjects.find(x => x.id === id);
+          const url = `https://quotu.com/${(p.code||'').toLowerCase()}`;
+          const container = document.createElement('div');
+          container.className = 'fixed inset-0 z-50 flex items-center justify-center p-4';
+          container.innerHTML = `
+            <div class="absolute inset-0 bg-black/50"></div>
+            <div class="relative bg-white rounded-3xl p-6 w-full max-w-sm border-2 border-gray-200">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-lg font-black">Scan to open</h3>
+                <button class="qr-close p-2 rounded-lg hover:bg-gray-50"><i data-lucide="x" class="w-5 h-5"></i></button>
+              </div>
+              <div id="qrcode" class="mx-auto"></div>
+              <div class="text-center mt-3 text-sm text-gray-600">${url}</div>
+            </div>`;
+          document.body.appendChild(container);
+          new QRCode(container.querySelector('#qrcode'), { text: url, width: 180, height: 180 });
+          lucide.createIcons();
+          container.querySelector('.qr-close').addEventListener('click', () => container.remove());
+          container.addEventListener('click', (e) => { if (e.target === container.firstChild) container.remove(); });
+        });
+      });
+
+      document.querySelectorAll('.action-load-cart').forEach(btn => {
+        btn.addEventListener('click', () => alert('Items loaded to cart (demo)'));
+      });
+
+      document.querySelectorAll('.action-pin').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.projectId;
+          const p = demoProjects.find(x => x.id === id);
+          p.pinned = !p.pinned;
+          renderClientProjects();
+        });
+      });
+
+      document.querySelectorAll('.action-delete').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.projectId;
+          const idx = demoProjects.findIndex(x => x.id === id);
+          if (idx !== -1 && confirm('Delete this quote from your dashboard?')) {
+            demoProjects.splice(idx,1);
+            renderClientProjects();
+          }
+        });
+      });
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderClientProjects);
+    document.getElementById('sortBy').addEventListener('change', renderClientProjects);
+    document.addEventListener('DOMContentLoaded', () => {
+      bindFilters();
+      renderClientProjects();
+      lucide.createIcons();
+      setIconStroke(1.5);
+      // Admin modal wiring
+      const adminModal = document.getElementById('clientAdminModal');
+      const openBtn = document.getElementById('clientAdminBtn');
+      const closeBtn = document.getElementById('closeClientAdmin');
+      const prefsKey = 'clientPrefs';
+      function loadPrefs() {
+        try { return JSON.parse(localStorage.getItem(prefsKey) || '{}'); } catch(e) { return {}; }
+      }
+      function savePrefs(p) { localStorage.setItem(prefsKey, JSON.stringify(p || {})); }
+      function openModal() { adminModal.classList.remove('hidden'); adminModal.classList.add('flex'); }
+      function closeModal() { adminModal.classList.add('hidden'); adminModal.classList.remove('flex'); }
+      function populateForm() {
+        const p = loadPrefs();
+        document.getElementById('prefPhone').value = p.phone || '';
+        document.getElementById('prefFrequency').value = p.frequency || 'never';
+        document.getElementById('prefNotifyExpiry').checked = !!p.notifyExpiry;
+        document.getElementById('prefEmailOptIn').checked = !!p.emailOptIn;
+        document.getElementById('prefSmsOptIn').checked = !!p.smsOptIn;
+      }
+      if (openBtn) openBtn.addEventListener('click', () => { populateForm(); openModal(); });
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      const overlayEl = adminModal.querySelector('.absolute.inset-0');
+      adminModal.addEventListener('click', (e) => { if (e.target === overlayEl) closeModal(); });
+      document.getElementById('saveClientPrefs').addEventListener('click', () => {
+        const p = {
+          phone: document.getElementById('prefPhone').value.trim(),
+          frequency: document.getElementById('prefFrequency').value,
+          notifyExpiry: document.getElementById('prefNotifyExpiry').checked,
+          notifyPriceChange: document.getElementById('prefNotifyPriceChange')?.checked || false,
+          notifyStock: document.getElementById('prefNotifyStock')?.checked || false,
+          emailOptIn: document.getElementById('prefEmailOptIn').checked,
+          smsOptIn: document.getElementById('prefSmsOptIn').checked
+        };
+        savePrefs(p);
+        alert('Preferences saved');
+        closeModal();
+      });
+      document.getElementById('deleteClientAccount').addEventListener('click', () => {
+        if (confirm('Delete your account and clear your data from this device?')) {
+          localStorage.removeItem(prefsKey);
+          alert('Account deleted (demo)');
+          closeModal();
+        }
+      });
+      // Load shared header/footer like B2C
+      (function loadSharedComponents(){
+        const headerEl = document.getElementById('shared-header');
+        const footerEl = document.getElementById('shared-footer');
+        fetch('components/header.html').then(r=>r.text()).then(html=>{
+          headerEl.innerHTML = html;
+          // Convert to B2C variant: hide ticker and non-B2C links, keep Retrieve Quote + Business
+          const style = document.createElement('style');
+          style.textContent = '.ticker-wrap{display:none !important} .nav-link{display:none !important} .nav-link.retrieve-quote, .nav-link.business{display:inline-flex !important}';
+          document.head.appendChild(style);
+          // If header includes buttons by id/class, prune here as needed
+          lucide.createIcons();
+          setIconStroke(1.5);
+        }).catch(()=>{
+          // Minimal fallback header
+          headerEl.innerHTML = '<div class="bg-white border-b border-gray-200 shadow-sm fixed top-0 left-0 right-0 z-50"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between"><div class="flex items-center gap-3"><span class="font-black" style="color:#f95188">Quotu</span></div><button id="clientAdminBtn" class="flex items-center gap-2 px-6 py-3 bg-white border-2 border-gray-300 text-gray-700 text-sm font-semibold rounded-full">Settings</button></div></div>';
+        });
+        fetch('components/footer.html').then(r=>r.text()).then(html=>{
+          footerEl.innerHTML = html;
+          lucide.createIcons();
+          setIconStroke(1.5);
+        }).catch(()=>{
+          // Minimal fallback footer
+          footerEl.innerHTML = '<footer class="mt-16 py-10 text-center text-xs text-gray-500">© Quotu</footer>';
+        });
+      })();
+    });
+
+    function setIconStroke(width) {
+      try {
+        document.querySelectorAll('[data-lucide] svg').forEach(svg => svg.setAttribute('stroke-width', String(width)));
+      } catch(e) {}
+    }
+  </script>
+</body>
+</html>
+
+

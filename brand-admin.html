@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quotu • Brand Admin</title>
+    <link rel="icon" href="data:,">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+      :root {
+        --primary: #f95188;
+        --primary-dark: #e63d73;
+        --primary-light: #ff6a9d;
+        --black: #0b0b0c;
+        --gray: #e5e7eb;
+      }
+      .primary-gradient { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); }
+      .hover-lift { transition: transform .15s ease, box-shadow .15s ease; }
+      .hover-lift:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+      .ql-card { border-color: var(--primary); }
+      /* Brand pink accents for form controls */
+      select.quotu-select:focus, input.quotu-input:focus, textarea.quotu-input:focus {
+        outline: none; box-shadow: 0 0 0 3px rgba(249,81,136,.3); border-color: var(--primary);
+      }
+      select.quotu-select { --tw-ring-color: var(--primary); }
+      input, textarea { caret-color: var(--primary); }
+      input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: #f95188; }
+      ::selection { background: var(--primary-light); color: #fff; }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+    <script>(function(){if(window.__DEV_BAR)return;window.__DEV_BAR=true;var b=document.createElement('div');b.style.cssText='position:fixed;top:0;left:0;right:0;background:#111827;color:#fff;padding:6px 10px;font-size:12px;z-index:5000;display:flex;gap:12px;align-items:center';b.innerHTML='<strong style="color:#fff">Dev:</strong> <a href="index.html" style="color:#f95188;text-decoration:none">Dashboard</a> | <a href="brand-admin.html" style="color:#f95188;text-decoration:none">Brand Admin</a> | <a href="brands.html" style="color:#f95188;text-decoration:none">Brands</a> | <a href="client.html" style="color:#f95188;text-decoration:none">Client</a> | <a href="email.html" style="color:#f95188;text-decoration:none">Email</a> | <a href="partners.html" style="color:#f95188;text-decoration:none">Partners</a> | <a href="pricing.html" style="color:#f95188;text-decoration:none">Pricing</a> | <a href="b2c.html" style="color:#f95188;text-decoration:none">B2C</a>';document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(b);});})();</script>
+    <div class="max-w-7xl mx-auto p-4 sm:p-6">
+      <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
+        <div class="flex items-center gap-3">
+          <div class="p-2.5 rounded-2xl border-2" style="background-color:#fff0f5;border-color:var(--primary);">
+            <i data-lucide="settings" class="w-5 h-5" style="color:var(--primary);"></i>
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-black tracking-tight">Quotu Admin & B2B Settings</h1>
+            <p class="text-xs text-gray-500">Manage Quotu settings and view performance</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="flex items-center gap-2 bg-white border-2 rounded-xl p-2" style="border-color:var(--primary);">
+            <label class="text-[11px] text-gray-600">From</label>
+            <input id="ctlFromDate" type="date" class="px-2 py-1 text-xs border-2 rounded-lg"/>
+            <label class="text-[11px] text-gray-600">To</label>
+            <input id="ctlToDate" type="date" class="px-2 py-1 text-xs border-2 rounded-lg"/>
+            <button id="btnApplyDates" class="px-3 py-1 text-xs font-bold text-white rounded-lg primary-gradient hover-lift">Apply</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btnOpenCommissions" class="px-4 py-2 text-xs font-bold rounded-full border-2 hover:bg-gray-50" style="border-color:var(--primary);color:var(--primary);">Open Commissions</button>
+            <button id="btnViewInvoices" class="px-4 py-2 text-xs font-bold rounded-full border-2 hover:bg-gray-50" style="border-color:var(--primary);color:var(--primary);">Previous Invoices</button>
+            <button id="btnShowAllReferrals" class="px-4 py-2 text-xs font-bold rounded-full border-2 hover:bg-gray-50" style="border-color:var(--primary);color:var(--primary);">All Referral Transactions</button>
+            <button id="btnDownloadReferrals" class="px-4 py-2 text-xs font-bold rounded-full text-white primary-gradient hover-lift">Download CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 mb-3">
+        <div class="p-3 rounded-2xl border-2 bg-white ql-card">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold" style="color:var(--primary);">Active Quotes</span>
+            <i data-lucide="activity" class="w-4 h-4 text-gray-400"></i>
+          </div>
+          <div id="kpiActiveQuotes" class="text-xl font-black">—</div>
+          <div id="kpiDraftQuotes" class="text-[11px] text-gray-500">Draft: —</div>
+        </div>
+        <div class="p-3 rounded-2xl border-2 bg-white ql-card">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold" style="color:var(--primary);">Converted Quotes</span>
+            <i data-lucide="check-circle" class="w-4 h-4 text-gray-400"></i>
+          </div>
+          <div class="text-xl font-black"><span id="kpiConvertedQuotes">—</span> <span class="text-[11px] text-gray-500">of <span id="kpiTotalQuotes">—</span></span></div>
+          <div class="text-[11px] text-gray-500">Conversion: <span id="kpiConversionPct">—</span>%</div>
+        </div>
+        <div class="p-3 rounded-2xl border-2 bg-white ql-card">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold" style="color:var(--primary);">Leads Converted</span>
+            <i data-lucide="target" class="w-4 h-4 text-gray-400"></i>
+          </div>
+          <div id="kpiLeadsConverted" class="text-xl font-black">—</div>
+          <div class="text-[11px] text-gray-500" title="Number of leads introduced by Quotu that converted to orders">Introduced → Orders</div>
+        </div>
+        <div class="p-3 rounded-2xl border-2 bg-white ql-card">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold" style="color:var(--primary);">Avg Days to Convert</span>
+            <i data-lucide="timer" class="w-4 h-4 text-gray-400"></i>
+          </div>
+          <div id="kpiAvgDays" class="text-xl font-black">—</div>
+        </div>
+        <div class="p-3 rounded-2xl border-2 bg-white ql-card">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold" style="color:var(--primary);">Stock Reserved</span>
+            <i data-lucide="package" class="w-4 h-4 text-gray-400"></i>
+          </div>
+          <div id="kpiStockReserved" class="text-xl font-black">—</div>
+          <div id="kpiInventoryReserved" class="text-[11px] text-gray-500">Inventory £—</div>
+        </div>
+        <div class="p-3 rounded-2xl border-2 ql-card" style="background-color: var(--primary); border-color: var(--primary-dark); color: #fff;">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold">Open Balance</span>
+            <i data-lucide="wallet" class="w-4 h-4 opacity-90"></i>
+          </div>
+          <div id="openBalanceAmount" class="text-xl font-black">£0.00</div>
+          <div class="text-[11px] mt-1 opacity-90">Due to be invoiced on: <span id="openBalanceDueDate" class="font-semibold">—</span></div>
+        </div>
+      </div>
+
+      <!-- Referral Transactions (Collapsible) -->
+      <div id="referralSection" class="bg-white border-2 border-gray-200 rounded-3xl mb-6 overflow-hidden quotu-shadow">
+        <button id="toggleReferrals" class="w-full p-4 sm:p-5 flex items-center justify-between hover:bg-gray-50 transition-all duration-300">
+          <div class="flex items-center gap-3">
+            <div class="p-2.5 rounded-2xl border-2" style="background-color: #fff0f5; border-color: var(--primary);">
+              <i data-lucide="receipt" class="w-5 h-5" style="color: var(--primary);"></i>
+            </div>
+            <h3 class="text-sm font-black text-gray-900">Recent Referral Transactions</h3>
+          </div>
+          <i data-lucide="chevron-down" id="referralChevron" class="w-5 h-5 text-gray-400 transition-transform"></i>
+        </button>
+        <div id="referralContent" class="hidden px-4 sm:px-5 pb-5">
+          <div id="transactionsScrollArea" class="max-h-96 overflow-y-auto space-y-3 mb-4"></div>
+          <button id="loadMoreTransactions" class="w-full px-4 py-3 bg-white hover:bg-gray-50 text-gray-800 text-sm font-bold rounded-2xl transition-all duration-300 flex items-center justify-center gap-2 mb-4 border-2 border-gray-200 hover:border-gray-300">
+            <i data-lucide="chevrons-down" class="w-4 h-4"></i>
+            Load More Transactions
+          </button>
+          <div class="border-t-2 border-gray-200 pt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl border-2" style="background-color: #fff0f5; border-color: var(--primary);">
+              <p class="text-xs font-bold mb-1" style="color: var(--primary);">Total Referrals Earned</p>
+              <p id="txtTotalReferrals" class="text-xl font-black" style="color: var(--primary);">£0.00</p>
+            </div>
+            <div class="p-4 bg-gray-50 border-2 border-gray-200 rounded-2xl">
+              <p class="text-xs font-bold text-gray-700 mb-1">Total Customer Savings</p>
+              <p id="txtTotalSavings" class="text-xl font-black text-gray-900">£0.00</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 1 -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
+        <div class="p-4 rounded-2xl border-2 bg-white ql-card">
+          <div class="flex items-center justify-between mb-3">
+            <p class="text-sm font-bold">Direct Conversions vs Leads</p>
+            <i data-lucide="pie-chart" class="w-4 h-4 text-gray-400"></i>
+          </div>
+          <canvas id="chartDirectVsLeads" height="120"></canvas>
+        </div>
+        <div class="p-4 rounded-2xl border-2 bg-white ql-card">
+          <div class="flex items-center justify-between mb-3">
+            <p class="text-sm font-bold">Top B2B Users</p>
+            <i data-lucide="trophy" class="w-4 h-4 text-gray-400"></i>
+          </div>
+          <canvas id="chartTopUsers" height="120"></canvas>
+          <div id="listTopUsers" class="mt-4 space-y-2"></div>
+        </div>
+        <div class="p-4 rounded-2xl border-2 bg-white ql-card">
+          <div class="flex items-center justify-between mb-3">
+            <p class="text-sm font-bold">Average Discount Shared (% of 100)</p>
+            <i data-lucide="percent" class="w-4 h-4 text-gray-400"></i>
+          </div>
+          <canvas id="chartAvgDiscount" height="140" style="max-height: 180px;"></canvas>
+          <div class="mt-1 text-[10px] text-gray-600 flex items-center justify-between">
+            <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+            <span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+          </div>
+          <div class="mt-3">
+            <p class="text-xs font-bold text-gray-900 mb-1">Quote Conversion Rate</p>
+            <canvas id="chartConversionRate" height="120" style="max-height: 160px;"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 2 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
+        <div class="p-4 rounded-2xl border-2 bg-white ql-card">
+          <div class="flex items-center justify-between mb-3">
+            <p class="text-sm font-bold">Customers by Segment</p>
+            <i data-lucide="users" class="w-4 h-4 text-gray-400"></i>
+          </div>
+          <canvas id="chartCustomers" height="120"></canvas>
+        </div>
+        <div class="p-4 rounded-2xl border-2 bg-white ql-card">
+          <div class="flex items-center justify-between mb-3">
+            <p class="text-sm font-bold">Total Sales Influenced by Quotu</p>
+            <i data-lucide="bar-chart-2" class="w-4 h-4 text-gray-400"></i>
+          </div>
+          <canvas id="chartSalesInfluenced" height="120"></canvas>
+        </div>
+      </div>
+
+      <!-- B2B Function -->
+      <div class="p-5 rounded-2xl border-2 bg-white ql-card mb-10">
+        <h2 class="text-base sm:text-lg font-bold mb-4">B2B Function</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div>
+            <label class="text-xs font-semibold text-gray-700 mb-2 block">B2B Mode</label>
+            <div class="flex items-center justify-between p-3 border-2 rounded-xl bg-white" style="border-color:#e5e7eb;">
+              <div class="text-xs text-gray-700"><span class="font-semibold">Shopify B2B</span> price lists</div>
+              <label class="relative inline-flex items-center cursor-pointer select-none">
+                <input id="toggleB2BMode" type="checkbox" class="sr-only">
+                <span class="w-12 h-6 bg-gray-200 rounded-full transition-all duration-200 shadow-inner"></span>
+                <span class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full shadow transition-all duration-200" id="toggleKnob"></span>
+                <span class="ml-2 text-xs text-gray-600">Quotu Simple B2B</span>
+              </label>
+            </div>
+            <p class="text-[11px] text-gray-500 mt-2">Toggle between Shopify B2B price lists and Quotu simple B2B.</p>
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-gray-700 mb-2 block">Discount Calculation Mode</label>
+            <div class="space-y-2 text-sm">
+              <label class="flex items-start gap-2"><input type="radio" name="discountMode" value="after_discounts"> <span>Apply trade pricing; <strong>After all retail discounts</strong></span></label>
+              <label class="flex items-start gap-2"><input type="radio" name="discountMode" value="from_retail"> <span>Apply trade pricing; <strong>From full retail pricing</strong> and exclude other discounts</span></label>
+            </div>
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-gray-700 mb-2 block">Payout Period</label>
+            <div class="flex items-center gap-2">
+              <input id="ctlPayoutDays" type="number" min="0" max="180" step="1" value="14" class="w-28 px-3 py-2 bg-white border-2 border-gray-300 rounded-lg text-sm focus:outline-none">
+              <span class="text-xs text-gray-600">days from dispatch</span>
+            </div>
+            <p class="text-[11px] text-gray-500 mt-1">Trigger commission payout after this period.</p>
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-gray-700 mb-2 block">Allow self-selection from the B2C user</label>
+            <label class="flex items-center justify-between p-3 border-2 rounded-xl bg-white" style="border-color:#e5e7eb;">
+              <span class="text-xs text-gray-700">Enable your B2B user to share a discount code and let customers pick items freely</span>
+              <input id="toggleSelfSelection" type="checkbox" class="w-5 h-5">
+            </label>
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-gray-700 mb-2 block">Enable quotes to be used and reused</label>
+            <label class="flex items-center justify-between p-3 border-2 rounded-xl bg-white" style="border-color:#e5e7eb;">
+              <span class="text-xs text-gray-700">Allow draft orders from the same quote multiple times</span>
+              <input id="toggleQuoteReuse" type="checkbox" class="w-5 h-5">
+            </label>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4">
+          <div>
+            <label class="text-xs font-semibold text-gray-700 mb-2 block">Stock Reservation</label>
+            <div class="space-y-2">
+              <label class="flex items-center justify-between p-3 border-2 rounded-xl bg-gray-50" style="border-color:#e5e7eb;">
+                <span class="text-xs text-gray-700">Enable reservation for B2B quotes</span>
+                <input id="toggleReserveStock" type="checkbox" class="w-5 h-5">
+              </label>
+              <div class="flex items-center gap-2">
+                <input id="ctlReserveDays" type="number" min="0" max="7" step="1" placeholder="Days (max 7)" class="w-36 px-3 py-2 bg-white border-2 border-gray-300 rounded-lg text-sm focus:outline-none">
+                <span class="text-[11px] text-gray-500" title="Enable my B2B users to reserve stock for their quotes for a maximum of this.">Max 7 days</span>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-3">
+            <label class="text-xs font-semibold text-gray-700 mb-2 block">Create Tag Discount</label>
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-2">
+              <input id="ctlTagName" placeholder="Pricing Tag (e.g. VIP-30)" class="px-3 py-2 bg-white border-2 border-gray-300 rounded-lg text-sm focus:outline-none">
+              <input id="ctlTagDiscount" type="number" min="0" max="100" step="1" placeholder="Discount %" class="px-3 py-2 bg-white border-2 border-gray-300 rounded-lg text-sm focus:outline-none">
+              <select id="ctlProductFilterMode" class="px-3 py-2 bg-white border-2 border-gray-300 rounded-lg text-sm focus:outline-none quotu-select">
+                <option value="all">All products</option>
+                <option value="include">Include products with tag</option>
+                <option value="exclude">Exclude products with tag</option>
+              </select>
+              <input id="ctlProductTags" placeholder="Product tags (comma-separated)" class="px-3 py-2 bg-white border-2 border-gray-300 rounded-lg text-sm focus:outline-none">
+              <input id="ctlTagReserveDays" type="number" min="0" max="30" step="1" placeholder="Reserve days" class="px-3 py-2 bg-white border-2 border-gray-300 rounded-lg text-sm focus:outline-none">
+            </div>
+            <p class="text-[11px] text-gray-500 mt-1">Share this discount with users that say <em>tag</em>.</p>
+            <button id="btnAddTag" class="mt-2 px-4 py-2 text-xs font-bold rounded-full border-2 hover:bg-gray-50" style="border-color:var(--primary);color:var(--primary);">Add/Update Tag Rule</button>
+            <div id="tagList" class="mt-3 text-xs text-gray-700"></div>
+          </div>
+          <div class="flex items-end lg:col-span-3">
+            <button id="btnSaveSettings" class="px-6 py-2 text-xs font-bold rounded-full text-white primary-gradient hover-lift">Save Settings</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Items Featured -->
+      <!-- Removed per request -->
+
+      <!-- Management: All Quotes / Projects -->
+      <div class="p-5 rounded-2xl border-2 bg-white ql-card mb-10">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-bold">All Quotes / Projects</h3>
+          <div class="relative w-full max-w-md">
+            <input id="ctlQuoteSearch" type="text" placeholder="Search by customers, quotes, address or items featured…" class="w-full px-4 py-3 pl-11 bg-white border-2 border-gray-200 rounded-2xl text-sm placeholder-gray-400 focus:outline-none transition-all duration-300 quotu-input"/>
+            <i data-lucide="search" class="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 mb-3 overflow-x-auto pb-2 -mx-1 px-1">
+          <button data-filter="all" class="filter-chip px-4 sm:px-5 py-2.5 text-white text-xs sm:text-sm font-bold rounded-full whitespace-nowrap shadow-md hover:shadow-lg transition-all duration-300 primary-gradient">All</button>
+          <button data-filter="active" class="filter-chip px-4 sm:px-5 py-2.5 bg-white border-2 border-gray-200 text-gray-700 hover:bg-gray-50 text-xs sm:text-sm font-semibold rounded-full whitespace-nowrap transition-all duration-300 hover:border-gray-300">Active</button>
+          <button data-filter="draft" class="filter-chip px-4 sm:px-5 py-2.5 bg-white border-2 border-gray-200 text-gray-700 hover:bg-gray-50 text-xs sm:text-sm font-semibold rounded-full whitespace-nowrap transition-all duration-300 hover:border-gray-300">Draft</button>
+          <button data-filter="awaiting" class="filter-chip px-4 sm:px-5 py-2.5 bg-white border-2 border-gray-200 text-gray-700 hover:bg-gray-50 text-xs sm:text-sm font-semibold rounded-full whitespace-nowrap transition-all duration-300 hover:border-gray-300">Awaiting</button>
+          <button data-filter="completed" class="filter-chip px-4 sm:px-5 py-2.5 bg-white border-2 border-gray-200 text-gray-700 hover:bg-gray-50 text-xs sm:text-sm font-semibold rounded-full whitespace-nowrap transition-all duration-300 hover:border-gray-300">Completed</button>
+          <button data-filter="archived" class="filter-chip px-4 sm:px-5 py-2.5 bg-white border-2 border-gray-200 text-gray-700 hover:bg-gray-50 text-xs sm:text-sm font-semibold rounded-full whitespace-nowrap transition-all duration-300 hover:border-gray-300">Archived</button>
+        </div>
+        <div class="flex items-center gap-2 mb-3">
+          <label class="text-xs font-bold text-gray-700 whitespace-nowrap">Sort by:</label>
+          <select id="sortByQuotes" class="px-4 py-2.5 bg-white border-2 border-gray-200 rounded-xl text-xs sm:text-sm font-semibold text-gray-700 focus:outline-none cursor-pointer hover:border-gray-300 transition-all duration-300 quotu-select">
+            <option value="date">Date Created</option>
+            <option value="value">Value</option>
+            <option value="customer">Customer (A-Z)</option>
+            <option value="project">Project (A-Z)</option>
+            <option value="expiry">Expiry Date</option>
+            <option value="status">Status</option>
+          </select>
+        </div>
+        <div id="listAllQuotes" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-3"></div>
+      </div>
+
+      <footer class="text-center text-xs text-gray-500 py-6">Powered by <span class="font-black" style="color:var(--primary);">Quotu</span></footer>
+    </div>
+
+    <script>
+      try { lucide.createIcons(); } catch(_){}
+      function setIconStroke(width){ try { document.querySelectorAll('svg.lucide').forEach(el => el.setAttribute('stroke-width', String(width))); } catch(_){} }
+      setIconStroke(1.5);
+
+      // Chart lifecycle manager
+      const chartRefs = {};
+      function mountChart(key, canvas, cfg){
+        // Destroy any chart bound to this canvas via Chart.js cache
+        try {
+          const existing = Chart.getChart(canvas);
+          if (existing) existing.destroy();
+        } catch(_){}
+        // Destroy by our own key tracking too
+        if (chartRefs[key]) { try { chartRefs[key].destroy(); } catch(_){} }
+        chartRefs[key] = new Chart(canvas, cfg);
+        return chartRefs[key];
+      }
+
+      function formatGBP(v){
+        return `£${Number(v||0).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      }
+      function formatDateUK(d){ try { const dt = new Date(d); return dt.toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' }); } catch { return '—'; } }
+
+      // Mock metrics
+      const metrics = {
+        activeQuotes: 24,
+        draftQuotes: 11,
+        totalQuotes: 128,
+        convertedQuotes: 58,
+        avgDaysToConvert: 12.3,
+        stockReservedUnits: 19,
+        inventoryReservedValue: 48250,
+        directConversions: 120,
+        leadsIntroduced: 80,
+        topUsers: [
+          { name: 'Studio Halo', value: 38, active: 15, draft: 6, converted: 17 },
+          { name: 'Design Co', value: 29, active: 12, draft: 3, converted: 14 },
+          { name: 'Kelly Parker Ltd', value: 22, active: 9, draft: 5, converted: 8 },
+          { name: 'Atelier Nine', value: 19, active: 8, draft: 4, converted: 7 },
+          { name: 'Monochrome', value: 14, active: 6, draft: 2, converted: 6 }
+        ],
+        avgDiscountOverTime: [18,22,25,24,26,23,27,28,26,25,24,23], // % out of 100
+        customers: { newPct: 37, newValue: 125000, existingValue: 278000 },
+        salesInfluencedMonthly: [12,18,15,20,22,24,21,25,27,30,28,32]
+      };
+
+      // KPIs
+      document.getElementById('kpiActiveQuotes').textContent = metrics.activeQuotes;
+      document.getElementById('kpiDraftQuotes').textContent = `Draft: ${metrics.draftQuotes}`;
+      document.getElementById('kpiConvertedQuotes').textContent = metrics.convertedQuotes;
+      document.getElementById('kpiTotalQuotes').textContent = metrics.totalQuotes;
+      const convPct = metrics.totalQuotes ? Math.round(metrics.convertedQuotes / metrics.totalQuotes * 100) : 0;
+      document.getElementById('kpiConversionPct').textContent = convPct;
+      document.getElementById('kpiAvgDays').textContent = metrics.avgDaysToConvert.toFixed(1);
+      document.getElementById('kpiStockReserved').textContent = `${metrics.stockReservedUnits} units`;
+      document.getElementById('kpiInventoryReserved').textContent = `Inventory £${metrics.inventoryReservedValue.toLocaleString('en-GB')}`;
+      document.getElementById('kpiLeadsConverted').textContent = metrics.leadsIntroduced;
+
+      // Charts
+      if (!window.__quotuChartsInit) {
+        window.__quotuChartsInit = true;
+      const ctxPie = document.getElementById('chartDirectVsLeads');
+      mountChart('pie', ctxPie, {
+        type: 'doughnut',
+        data: {
+          labels: ['Direct', 'Introduced'],
+          datasets: [{ data: [metrics.directConversions, metrics.leadsIntroduced], backgroundColor: ['#f95188', '#fde2ea'], borderWidth: 0 }]
+        },
+        options: { plugins: { legend: { position: 'bottom' } } }
+      });
+
+      const ctxUsers = document.getElementById('chartTopUsers');
+      mountChart('users', ctxUsers, {
+        type: 'bar',
+        data: {
+          labels: metrics.topUsers.map(u => u.name),
+          datasets: [{ label: 'Conversions', data: metrics.topUsers.map(u => u.value), backgroundColor: '#f95188' }]
+        },
+        options: { scales: { y: { beginAtZero: true } }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (ctx) => { const u = metrics.topUsers[ctx.dataIndex]; return ` ${ctx.dataset.label}: ${ctx.formattedValue} • Value: ${formatGBP(u.valueGBP||0)}`; } } } } }
+      });
+      // Users detail list
+      const usersList = document.getElementById('listTopUsers');
+      metrics.topUsers.forEach(u => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between p-2 rounded-lg border';
+        row.style.borderColor = '#f3f4f6';
+        row.innerHTML = `<div class="font-semibold text-sm">${u.name}</div>
+          <div class="text-xs text-gray-600">Active: <strong>${u.active}</strong> • Draft: <strong>${u.draft}</strong> • Converted: <strong>${u.converted}</strong></div>`;
+        usersList.appendChild(row);
+      });
+
+      const ctxAvgDisc = document.getElementById('chartAvgDiscount');
+      mountChart('avg', ctxAvgDisc, {
+        type: 'line',
+        data: {
+          labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+          datasets: [{ label: '% of 100', data: metrics.avgDiscountOverTime, borderColor: '#f95188', backgroundColor: 'rgba(249,81,136,.12)', fill: true, tension: .3, pointRadius: 2 }]
+        },
+        options: { responsive: true, maintainAspectRatio: true, elements: { line: { borderWidth: 2 } }, layout: { padding: { left: 4, right: 8, top: 4, bottom: 4 } }, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { display: false } }, y: { grid: { color: '#f3f4f6' } } } }
+      });
+
+      const ctxConversionRate = document.getElementById('chartConversionRate');
+      new Chart(ctxConversionRate, {
+        type: 'line',
+        data: {
+          labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+          datasets: [{ label: 'Conversion Rate (%)', data: metrics.avgDiscountOverTime, borderColor: '#f95188', backgroundColor: 'rgba(249,81,136,.12)', fill: true, tension: .3, pointRadius: 2 }]
+        },
+        options: { responsive: true, maintainAspectRatio: true, elements: { line: { borderWidth: 2 } }, layout: { padding: { left: 4, right: 8, top: 4, bottom: 4 } }, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { grid: { color: '#f3f4f6' } } } }
+      });
+
+      const ctxCustomers = document.getElementById('chartCustomers');
+      mountChart('customers', ctxCustomers, {
+        type: 'bar',
+        data: {
+          labels: ['New Customers %','New Customers Value','Existing Customers Value'],
+          datasets: [{
+            data: [metrics.customers.newPct, metrics.customers.newValue/1000, metrics.customers.existingValue/1000],
+            backgroundColor: ['#f95188','#fde2ea','#fde2ea']
+          }]
+        },
+        options: { scales: { y: { beginAtZero: true } }, plugins: { legend: { display: false } } }
+      });
+
+      const ctxSales = document.getElementById('chartSalesInfluenced');
+      mountChart('sales', ctxSales, {
+        type: 'line',
+        data: {
+          labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+          datasets: [{ label: 'Sales (k£)', data: metrics.salesInfluencedMonthly, borderColor: '#f95188', backgroundColor: 'rgba(249,81,136,.15)', fill: true, tension: .35 }]
+        },
+        options: { plugins: { legend: { position: 'bottom' } } }
+      });
+
+      const ctxConv = document.getElementById('chartConversionRate');
+      const monthlyConversions = [12,15,14,18,19,22,20,23,25,27,26,29];
+      mountChart('conv', ctxConv, {
+        type: 'bar',
+        data: {
+          labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+          datasets: [{ label: 'Conversion %', data: monthlyConversions, backgroundColor: '#f95188' }]
+        },
+        options: { scales: { y: { beginAtZero: true, max: 100 } }, plugins: { legend: { display: false } } }
+      });
+      }
+
+      // Leads converted KPI (mock)
+      document.getElementById('kpiLeadsConverted').textContent = metrics.leadsIntroduced ? `${Math.min(metrics.leadsIntroduced, metrics.directConversions)}` : '—';
+
+      // Conversion chart (mock: monthly conversion percent)
+      const ctxConv = document.getElementById('chartConversionRate');
+      const monthlyConversions = [12,15,14,18,19,22,20,23,25,27,26,29];
+      mountChart('conv', ctxConv, {
+        type: 'bar',
+        data: {
+          labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+          datasets: [{ label: 'Conversion %', data: monthlyConversions, backgroundColor: '#f95188' }]
+        },
+        options: { scales: { y: { beginAtZero: true, max: 100 } }, plugins: { legend: { display: false } } }
+      });
+
+      // Referral transactions mock + UI
+      const txArea = document.getElementById('transactionsScrollArea');
+      const txChevron = document.getElementById('referralChevron');
+      const txContent = document.getElementById('referralContent');
+      document.getElementById('toggleReferrals').addEventListener('click', ()=>{
+        const hidden = txContent.classList.contains('hidden');
+        txContent.classList.toggle('hidden');
+        txChevron.style.transform = hidden ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
+      const referrals = [
+        { title:'Bel Air Residence', status:'Completed', delta: 124.80, retail:12480, trade:9360, commission:1560, order:'#SH-48293', delivery:'15 Mar 2024', avail:'22 Mar 2024' },
+        { title:'Soho Gallery Show', status:'Processing', delta: 231.20, retail:28900, trade:21675, commission:3685, order:'#SH-48294', delivery:'20 Mar 2024', avail:'27 Mar 2024' },
+        { title:'Lakeside Retreat', status:'Post-Refund', delta: -36.20, retail:7240, trade:5430, commission:905, order:'#SH-48201', delivery:'05 Mar 2024', avail:'—' },
+      ];
+      function renderTx(){
+        txArea.innerHTML='';
+        let totalReferral=0, totalSaving=0;
+        referrals.forEach(r => {
+          totalReferral += r.delta;
+          totalSaving += Math.max(0,(r.retail-r.trade));
+          const wrap = document.createElement('div');
+          wrap.className = 'p-4 border-2 border-gray-200 rounded-2xl hover:shadow-lg transition-all duration-300';
+          const badge = r.status==='Completed'?`style=\"background-color:#fff0f5;color:#c41e5e\"`:'class=\"bg-gray-100 text-gray-700\"';
+          wrap.innerHTML = `
+            <div class='flex items-center justify-between mb-3'>
+              <div class='flex items-center gap-3'>
+                <a href='#' class='text-sm font-bold hover:underline' style='color: var(--primary);'>${r.title}</a>
+                <span class='px-2.5 py-1 text-xs font-bold rounded-full' ${badge}>${r.status}</span>
+              </div>
+              <span class='text-sm font-bold ${r.delta>=0?'':'text-gray-700'}' style='${r.delta>=0?'color: var(--primary);':''}'>${r.delta>=0?'+':''}£${r.delta.toFixed(2)}</span>
+            </div>
+            <div class='grid grid-cols-2 gap-3 mb-3 text-xs'>
+              <div><span class='text-gray-500'>Retail:</span> <span class='font-semibold'>${formatGBP(r.retail)}</span></div>
+              <div><span class='text-gray-500'>Trade:</span> <span class='font-semibold'>${formatGBP(r.trade)}</span></div>
+              <div><span class='text-gray-500'>Commission:</span> <span class='font-semibold' style='color: var(--primary);'>${formatGBP(r.commission)}</span></div>
+              <div><span class='text-gray-500'>Order:</span> <span class='font-semibold'>${r.order}</span></div>
+            </div>
+            <div class='flex items-center justify-between text-xs text-gray-600 pt-2 border-t border-gray-200'>
+              <div><span class='font-medium'>Delivery:</span> ${r.delivery}</div>
+              <div><span class='font-medium'>Referral available from:</span> ${r.avail}</div>
+            </div>`;
+          txArea.appendChild(wrap);
+        });
+        document.getElementById('txtTotalReferrals').textContent = formatGBP(totalReferral);
+        document.getElementById('txtTotalSavings').textContent = formatGBP(totalSaving);
+      }
+      renderTx();
+
+      // Header actions
+      document.getElementById('btnOpenCommissions').addEventListener('click', ()=>{
+        alert('Open Commissions: This would open the commissions management view.');
+      });
+      document.getElementById('btnViewInvoices').addEventListener('click', ()=>{
+        alert('Previous Invoices: This would show historical invoices.');
+      });
+      document.getElementById('btnShowAllReferrals').addEventListener('click', ()=>{
+        txContent.classList.remove('hidden');
+        txChevron.style.transform = 'rotate(180deg)';
+        txArea.scrollIntoView({ behavior:'smooth', block:'start' });
+      });
+      document.getElementById('btnDownloadReferrals').addEventListener('click', ()=>{
+        // Simple CSV export
+        const rows = [['Title','Status','Delta','Retail','Trade','Commission','Order','Delivery','Available']]
+          .concat(referrals.map(r => [r.title, r.status, r.delta, r.retail, r.trade, r.commission, r.order, r.delivery, r.avail]));
+        const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'referrals.csv'; a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      // Controls - mock persistence to localStorage
+      const SETTINGS_KEY = 'quotu_brand_settings';
+      const defaults = { tags: [], allowReserve: true, reserveDays: 2, discountMode: 'after_discounts', b2bMode: 'shopify_b2b', payoutDays: 14, allowSelfSelection: false, allowQuoteReuse: false };
+      const load = () => { try { return { ...defaults, ...(JSON.parse(localStorage.getItem(SETTINGS_KEY))||{}) }; } catch { return defaults; } };
+      const save = (obj) => { localStorage.setItem(SETTINGS_KEY, JSON.stringify(obj)); };
+      const state = load();
+      // Modes toggle
+      const toggleB2BMode = document.getElementById('toggleB2BMode');
+      toggleB2BMode.checked = state.b2bMode === 'quotu_simple';
+      // Animate custom knob
+      const knob = document.getElementById('toggleKnob');
+      const updateKnob = () => { knob.style.transform = toggleB2BMode.checked ? 'translateX(24px)' : 'translateX(0px)'; };
+      updateKnob();
+      toggleB2BMode.addEventListener('change', updateKnob);
+      // Discount mode radios
+      document.querySelectorAll('input[name="discountMode"]').forEach(el => { el.checked = el.value === state.discountMode; });
+      const toggleReserveStock = document.getElementById('toggleReserveStock');
+      toggleReserveStock.checked = !!state.allowReserve;
+      const reserveDaysInput = document.getElementById('ctlReserveDays');
+      reserveDaysInput.value = Math.min(7, Math.max(0, Number(state.reserveDays)||0));
+      reserveDaysInput.disabled = !toggleReserveStock.checked;
+      toggleReserveStock.addEventListener('change', () => {
+        reserveDaysInput.disabled = !toggleReserveStock.checked;
+      });
+      document.getElementById('ctlPayoutDays').value = state.payoutDays;
+      // New toggles
+      const toggleSelfSelection = document.getElementById('toggleSelfSelection');
+      const toggleQuoteReuse = document.getElementById('toggleQuoteReuse');
+      toggleSelfSelection.checked = !!state.allowSelfSelection;
+      toggleQuoteReuse.checked = !!state.allowQuoteReuse;
+
+      // Maximum shared percentage setting
+      const maxSharedWrap = document.createElement('div');
+      maxSharedWrap.className = 'mt-4';
+      maxSharedWrap.innerHTML = `
+        <label class='text-xs font-semibold text-gray-700 mb-2 block'>Maximum Shared (%)</label>
+        <input id='ctlMaxShared' type='number' min='0' max='100' step='1' value='${state.maxShared||50}' class='w-28 px-3 py-2 bg-white border-2 border-gray-300 rounded-lg text-sm focus:outline-none'>
+        <p class='text-[11px] text-gray-500 mt-1'>Maximum discount B2B users can share with end customers.</p>`;
+      // Insert next to payout box safely
+      const payoutInput = document.getElementById('ctlPayoutDays');
+      let payoutCol = payoutInput ? payoutInput.parentElement : null;
+      // Move up to the column container that holds label+input
+      if (payoutCol && payoutCol.previousElementSibling && payoutCol.previousElementSibling.tagName.toLowerCase()==='label') {
+        payoutCol = payoutCol.parentElement;
+      }
+      if (payoutCol && payoutCol.appendChild) {
+        payoutCol.appendChild(maxSharedWrap);
+      } else {
+        const grids = document.querySelectorAll('.grid.grid-cols-1');
+        if (grids.length) {
+          grids[0].appendChild(maxSharedWrap);
+        }
+      }
+
+      const tagList = document.getElementById('tagList');
+      function renderTags(){
+        tagList.innerHTML='';
+        if (!state.tags.length){ tagList.innerHTML = '<div class="text-gray-500">No tag rules yet.</div>'; return; }
+        state.tags.forEach((t, idx)=>{
+          const row=document.createElement('div');
+          row.className='flex items-center justify-between p-2 rounded-lg border mb-2';
+          row.style.borderColor='#f3f4f6';
+          row.innerHTML=`<div><div class='font-semibold text-sm'>${t.name} • ${t.discount}%</div>
+            <div class='text-[11px] text-gray-600'>${t.filterMode==='all'?'All products':(t.filterMode==='include'?'Include':'Exclude') + ' tags'}: ${t.filterMode==='all'?'—':(t.productTags?.join(', ')||'—')} • Reserve: ${t.reserveDays||0} days</div></div>
+            <div class='flex items-center gap-2'>
+              <button data-idx='${idx}' class='btn-edit px-2 py-1 text-[11px] rounded-full border' style='border-color:#e5e7eb;'>Edit</button>
+              <button data-idx='${idx}' class='btn-del px-2 py-1 text-[11px] rounded-full border' style='border-color:#e5e7eb;'>Delete</button>
+            </div>`;
+          tagList.appendChild(row);
+        });
+        tagList.querySelectorAll('.btn-edit').forEach(btn=>btn.addEventListener('click', (e)=>{
+          const i=Number(e.currentTarget.getAttribute('data-idx'));
+          const t=state.tags[i];
+          document.getElementById('ctlTagName').value=t.name;
+          document.getElementById('ctlTagDiscount').value=t.discount;
+          document.getElementById('ctlProductFilterMode').value=t.filterMode||'include';
+          document.getElementById('ctlProductTags').value=(t.productTags||[]).join(', ');
+          document.getElementById('ctlTagReserveDays').value=t.reserveDays||0;
+        }));
+        tagList.querySelectorAll('.btn-del').forEach(btn=>btn.addEventListener('click', (e)=>{
+          const i=Number(e.currentTarget.getAttribute('data-idx'));
+          state.tags.splice(i,1);
+          renderTags();
+        }));
+      }
+      renderTags();
+      document.getElementById('btnAddTag').addEventListener('click', ()=>{
+        const name = document.getElementById('ctlTagName').value.trim();
+        const pct = Number(document.getElementById('ctlTagDiscount').value);
+        const filterMode = document.getElementById('ctlProductFilterMode').value;
+        const productTags = filterMode==='all' ? [] : document.getElementById('ctlProductTags').value.split(',').map(s=>s.trim()).filter(Boolean);
+        const reserveDays = Number(document.getElementById('ctlTagReserveDays').value)||0;
+        if (!name || isNaN(pct) || pct<0 || pct>100){ alert('Enter tag name and 0-100% discount'); return; }
+        const existingIdx = state.tags.findIndex(t=>t.name.toLowerCase()===name.toLowerCase());
+        const payload = { name, discount: pct, filterMode, productTags, reserveDays };
+        if (existingIdx>=0) { state.tags[existingIdx]=payload; } else { state.tags.push(payload); }
+        document.getElementById('ctlTagName').value='';
+        document.getElementById('ctlTagDiscount').value='';
+        document.getElementById('ctlProductTags').value='';
+        document.getElementById('ctlTagReserveDays').value='';
+        renderTags();
+      });
+      document.getElementById('btnSaveSettings').addEventListener('click', ()=>{
+        state.b2bMode = toggleB2BMode.checked ? 'quotu_simple' : 'shopify_b2b';
+        state.discountMode = document.querySelector('input[name="discountMode"]:checked')?.value||'after_discounts';
+        state.allowReserve = !!toggleReserveStock.checked;
+        state.reserveDays = Math.min(7, Math.max(0, Number(reserveDaysInput.value)||0));
+        state.payoutDays = Number(document.getElementById('ctlPayoutDays').value)||14;
+        state.maxShared = Math.min(100, Math.max(0, Number(document.getElementById('ctlMaxShared').value)||0));
+        state.allowSelfSelection = !!toggleSelfSelection.checked;
+        state.allowQuoteReuse = !!toggleQuoteReuse.checked;
+        save(state);
+        alert('Settings saved');
+      });
+
+      // Mock lists for Management
+      const listAllQuotes = document.getElementById('listAllQuotes');
+      const now = Date.now();
+      const mockQuotes = [
+        { ref: 'Q-10234', title: 'Bel Air Residence', status: 'Completed', author:'Studio Halo', customer:'Sarah Johnson', deliveryAddress:'45 Bel Air Drive, London, W1K 6PZ', lastAccessed: new Date(now-86400000).toISOString(), expiryDate: new Date(now+10*86400000).toISOString(), reserveStock: false, retailTotal: 12480, tradeTotal: 9360, customerPrice: 10920, commission: 1560, items:[
+          { name:'Sofa — Palermo 3-Seater', sku:'SF-PAL-3', retail:4200, trade:3150, customerPrice:3780, inStock:true, qtyAvailable:97, qty:1, thumb:'assets/products/bk1964.webp' },
+          { name:'Armchair — Palermo', sku:'AC-PAL-1', retail:1850, trade:1388, customerPrice:1665, inStock:true, qtyAvailable:54, qty:2, thumb:'assets/products/bk2248.webp' },
+          { name:'Coffee Table — Nero', sku:'CT-NER-1', retail:820, trade:615, customerPrice:738, inStock:false, qtyAvailable:0, qty:1, thumb:'assets/products/bk1344.webp' }
+        ] },
+        { ref: 'Q-10567', title: 'Soho Gallery Show', status: 'Active', author:'Design Co', customer:'Michael Chan', deliveryAddress:'21 Brewer St, London W1F', lastAccessed: new Date(now-3600*1000).toISOString(), expiryDate: new Date(now+5*86400000).toISOString(), reserveStock: true, retailTotal: 28900, tradeTotal: 21675, customerPrice: 23120, commission: 3685, valueGBP: 28900, items:[
+          { name:'Display Plinth — Tall', sku:'PL-TALL', retail:450, trade:338, customerPrice:405, inStock:true, qtyAvailable:120, qty:4, thumb:'assets/products/bk2047.webp' },
+          { name:'Track Light — 12W', sku:'TL-12W', retail:120, trade:90, customerPrice:108, inStock:true, qtyAvailable:300, qty:15, thumb:'assets/products/bk1939.webp' },
+          { name:'Wall Panel — Oak', sku:'WP-OAK', retail:220, trade:165, customerPrice:198, inStock:true, qtyAvailable:60, qty:10, thumb:'assets/products/bk1964.webp' },
+          { name:'Bench — Soho', sku:'BN-SOHO', retail:980, trade:735, customerPrice:882, inStock:true, qtyAvailable:22, qty:2, thumb:'assets/products/bk2248.webp' }
+        ] },
+        { ref: 'Q-10601', title: 'Lakeside Retreat', status: 'Draft', author:'Kelly Parker Ltd', customer:'Emma Davis', deliveryAddress:'Lake Rd, Keswick', lastAccessed: new Date(now-3*86400000).toISOString(), expiryDate: new Date(now+14*86400000).toISOString(), reserveStock: false, retailTotal: 7240, tradeTotal: 5430, customerPrice: 6860, commission: 905, items:[
+          { name:'Dining Table — Elm', sku:'DT-ELM', retail:2240, trade:1680, customerPrice:2016, inStock:true, qtyAvailable:12, qty:1, thumb:'assets/products/bk1344.webp' }
+        ] },
+      ];
+      // Items sections removed per request
+
+      // View-only quote cards with search
+      const searchInput = document.getElementById('ctlQuoteSearch');
+      function cardForQuote(q){
+        const heroImages = ['moodboard background.jpeg','moodboard2 background.jpg','moodboard3 background.jpeg','hallam.png'];
+        const imageUrl = heroImages[Math.floor(Math.random()*heroImages.length)];
+        const isDraft = (q.status||'').toLowerCase()==='draft' || (q.status||'').toLowerCase()==='awaiting';
+        const createdDate = new Date(q.lastAccessed || Date.now());
+        const editedDate = new Date(q.lastAccessed || Date.now());
+        const formattedCreated = createdDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+        const formattedEdited = editedDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ' ' + editedDate.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+        const tradeDiscount = q.retailTotal ? Math.round((1 - q.tradeTotal / q.retailTotal) * 100) : 0;
+        const customerSaving = (q.retailTotal||0) - (q.customerPrice||0);
+        const card = document.createElement('div');
+        card.className = 'project-card border-2 border-gray-200 rounded-3xl overflow-hidden hover:shadow-xl transition-all duration-300 bg-white quotu-shadow';
+        card.dataset.status = (q.status||'').toLowerCase();
+        card.innerHTML = `
+          <div class="aspect-[16/9] bg-gray-100 relative overflow-hidden ${isDraft ? 'opacity-50 saturate-0' : ''}">
+            <img src="${imageUrl}" alt="${q.title}" class="w-full h-full object-cover">
+            <div class="absolute top-4 right-4">
+              <span class="px-3 py-1.5 ${q.status==='Active'?'primary-gradient text-white':'bg-gray-400 text-white'} text-xs font-semibold rounded-lg shadow-lg">${q.status}</span>
+            </div>
+          </div>
+          <div class="p-3 sm:p-5 ${isDraft ? 'opacity-50 saturate-0' : ''}">
+            <div class="mb-3">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3 mb-2">
+                <div class="flex-1 min-w-0">
+                  <h3 class="font-bold text-lg sm:text-xl tracking-tight">${q.title}</h3>
+                  <p class="text-xs font-mono font-semibold text-gray-600 mt-1">Ref: ${q.ref}</p>
+                  
+                  ${q.deliveryAddress ? `<p class="text-xs text-gray-500 mt-1 truncate"><i data-lucide="map-pin" class="w-3 h-3 inline mr-1"></i>${q.deliveryAddress}</p>` : ''}
+                </div>
+                <div class="text-left sm:text-right">
+                  <div class="text-xs text-gray-500 font-medium">
+                    <div><i data-lucide="calendar-plus" class="w-3 h-3 inline mr-1"></i>Created: ${formattedCreated}</div>
+                    <div class="mt-0.5"><i data-lucide="edit-3" class="w-3 h-3 inline mr-1"></i>Last edited: ${formattedEdited}</div>
+                    ${q.expiryDate ? `
+                      <div class="mt-0.5 ${new Date(q.expiryDate) < new Date() ? 'text-red-600 font-bold' : 'font-bold'}" style="${new Date(q.expiryDate) < new Date() ? '' : 'color: var(--primary);'}">
+                        <i data-lucide="clock" class="w-3 h-3 inline mr-1"></i>Expires: ${new Date(q.expiryDate).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                        ${q.reserveStock ? '<span class="ml-1 text-[10px] px-2 py-0.5 rounded-full bg-yellow-100 text-yellow-800 font-bold align-middle">Reserved</span>' : ''}
+                      </div>
+                    ` : ''}
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 sm:gap-4 text-xs sm:text-sm text-gray-600 flex-wrap">
+                <span class="flex items-center gap-1.5 font-medium">
+                  <i data-lucide="user" class="w-4 h-4"></i> ${q.customer || '<span class="text-gray-400">No Customer</span>'}
+                </span>
+                <span class="flex items-center gap-1.5"><i data-lucide="layers" class="w-4 h-4"></i> ${Array.isArray(q.items)?q.items.length:0} items</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mb-3 sm:mb-4">
+              <div class="rounded-2xl border-2 border-gray-200 p-2.5 bg-gradient-to-br from-gray-50 to-white">
+                <p class="text-xs font-bold text-gray-600 mb-0.5">Retail</p>
+                <p class="font-black text-sm tracking-tight">${formatGBP(q.retailTotal)}</p>
+              </div>
+              <div class="rounded-2xl border-2 border-gray-200 bg-gradient-to-br from-gray-50 to-white p-2.5">
+                <p class="text-xs font-bold text-gray-600 mb-0.5">Trade -${tradeDiscount}%</p>
+                <p class="font-black text-sm tracking-tight text-gray-900">${formatGBP(q.tradeTotal)}</p>
+              </div>
+              <div class="rounded-2xl border-2 p-2.5" style="border-color: var(--primary); background: linear-gradient(to bottom right, #fff0f5, white);">
+                <p class="text-xs font-bold mb-0.5" style="color: var(--primary);">Saving</p>
+                <p class="font-black text-sm tracking-tight" style="color: var(--primary);">${formatGBP(customerSaving)}</p>
+              </div>
+              <div class="rounded-2xl border-2 border-gray-200 bg-gradient-to-br from-gray-50 to-white p-2.5">
+                <p class="text-xs font-bold text-gray-600 mb-0.5">Commission</p>
+                <p class="font-black text-sm tracking-tight text-gray-900">${formatGBP(q.commission)}</p>
+              </div>
+            </div>
+            ${Array.isArray(q.items) && q.items.length ? `
+              <div class="mb-3">
+                <div class="text-xs font-bold text-gray-700 mb-1">Items in Quote</div>
+                <div class="space-y-2">
+                  ${q.items.slice(0,3).map((it,i)=>{
+                    const discPct = it && it.retail ? Math.round(((it.retail - (it.customerPrice||it.retail)) / it.retail) * 100) : 0;
+                    return `
+                    <div class='p-3 border-2 rounded-2xl bg-white' style='border-color:#e5e7eb;'>
+                      <div class='flex items-start gap-3'>
+                        <div class='w-14 h-14 rounded-lg bg-gray-100 overflow-hidden flex-shrink-0'>
+                          <img src='${(it&&it.thumb)||"baked.webp"}' class='w-full h-full object-cover' alt='Item ${i+1}'>
+                        </div>
+                        <div class='flex-1 min-w-0'>
+                          <div class='text-xs font-semibold truncate'>${(it&&it.name)||`Item ${i+1}`}</div>
+                          <div class='text-[11px] text-gray-500 mt-0.5'>SKU: ${(it&&it.sku)||''}</div>
+                          <div class='grid grid-cols-3 gap-2 mt-2 text-[11px]'>
+                            <div><span class='text-gray-500'>Retail:</span> <span class='font-semibold'>${formatGBP((it&&it.retail)||0)}</span></div>
+                            <div><span class='text-gray-500'>Trade:</span> <span class='font-semibold'>${formatGBP((it&&it.trade)||0)}</span></div>
+                            <div><span class='text-gray-500'>Customer${discPct?` (-${discPct}%)`:''}:</span> <span class='font-semibold'>${formatGBP((it&&it.customerPrice)||0)}</span></div>
+                          </div>
+                          <div class='flex items-center gap-2 mt-2'>
+                            <span class='px-2 py-0.5 rounded-full text-[10px] font-bold ${it&&it.inStock?'bg-green-100 text-green-800':'bg-gray-200 text-gray-700'}'>${it&&it.inStock?'In Stock':'Out of Stock'}</span>
+                            <span class='text-[11px] text-gray-600'>Qty Available: <strong>${(it&&it.qtyAvailable)||0}</strong></span>
+                          </div>
+                        </div>
+                        <div class='text-right'>
+                          <div class='text-[11px] text-gray-500'>Qty</div>
+                          <div class='mt-1 px-2 py-1 rounded-lg border text-xs font-bold' style='border-color:#e5e7eb;'>${(it&&it.qty)||1}</div>
+                        </div>
+                      </div>
+                    </div>`;
+                  }).join('')}
+                  
+                </div>
+              </div>
+            `:''}
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-[11px] text-gray-500">
+                ${q.author ? `Created By: <a href="#" class="font-semibold hover:underline" style="color: var(--primary);">${q.author}</a>` : ''}
+              </div>
+              <button class="px-3 py-2 text-[11px] rounded-full border hover:bg-gray-50" style="border-color:#e5e7eb;">Access Draft Order</button>
+            </div>
+          </div>`;
+        return card;
+      }
+      function renderQuotes(filter=''){
+        listAllQuotes.innerHTML='';
+        const q = filter ? mockQuotes.filter(x => (x.title+x.ref+(x.status||'')+(x.customer||'')+(x.deliveryAddress||'')).toLowerCase().includes(filter.toLowerCase())) : mockQuotes;
+        // Sorting
+        const sortBy = document.getElementById('sortByQuotes')?.value||'date';
+        const sorted = [...q];
+        const getVal = (it) => {
+          switch (sortBy) {
+            case 'value': return (it.retailTotal||0);
+            case 'customer': return (it.customer||'');
+            case 'project': return (it.title||'');
+            case 'expiry': return new Date(it.expiryDate||0).getTime();
+            case 'status': return (it.status||'');
+            case 'date': default: return new Date(it.lastAccessed||0).getTime();
+          }
+        };
+        sorted.sort((a,b)=> getVal(a) > getVal(b) ? 1 : (getVal(a) < getVal(b) ? -1 : 0));
+        sorted.forEach(x => listAllQuotes.appendChild(cardForQuote(x)));
+        lucide.createIcons();
+        setIconStroke(1.5);
+      }
+      renderQuotes();
+      searchInput.addEventListener('input', (e)=>renderQuotes(e.target.value));
+      const sortEl = document.getElementById('sortByQuotes');
+      if (sortEl) { sortEl.addEventListener('change', ()=>renderQuotes(searchInput.value||'')); }
+
+      // Filter chips
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('primary-gradient','text-white'));
+          document.querySelectorAll('.filter-chip').forEach(b => b.classList.add('bg-white','border-2','border-gray-200','text-gray-700'));
+          btn.classList.remove('bg-white','border-2','border-gray-200','text-gray-700');
+          btn.classList.add('primary-gradient','text-white');
+          const filter = btn.dataset.filter;
+          const cards = listAllQuotes.querySelectorAll('.project-card');
+          cards.forEach(card => {
+            const show = filter === 'all' || card.dataset.status === filter;
+            card.style.display = show ? '' : 'none';
+          });
+        });
+      });
+      // Ensure 'All' selected on load
+      const firstChip = document.querySelector('.filter-chip[data-filter="all"]');
+      if (firstChip) firstChip.click();
+
+      // Date range demo binding
+      const fromEl = document.getElementById('ctlFromDate');
+      const toEl = document.getElementById('ctlToDate');
+      document.getElementById('btnApplyDates').addEventListener('click', ()=>{
+        const from = fromEl.value; const to = toEl.value;
+        // In a real app, refetch metrics with (from,to). For now, just show a toast.
+        alert(`Applied date range${from?` from ${from}`:''}${to?` to ${to}`:''}`);
+      });
+
+      // Open Balance mock
+      const openBalanceAmount = 2450.00;
+      const openBalanceDue = new Date(now + 7*86400000);
+      document.getElementById('openBalanceAmount').textContent = formatGBP(openBalanceAmount);
+      document.getElementById('openBalanceDueDate').textContent = formatDateUK(openBalanceDue);
+    </script>
+  </body>
+  </html>
+
+

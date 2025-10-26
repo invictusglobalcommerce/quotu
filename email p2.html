@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Quotu – Email Creative Preview</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #f95188;
+            --primary-dark: #e63d73;
+            --primary-light: #ff6a9d;
+            --white: #ffffff;
+            --black: #1a1a1a;
+            --gray: #6b7280;
+            --light: #f5f5f7;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: #f5f6fa;
+            color: var(--black);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+        }
+
+        .preview-wrap {
+            max-width: 760px;
+            margin: 40px auto;
+            padding: 24px;
+        }
+
+        /* Email card (web preview) */
+        .email-card {
+            width: 100%;
+            max-width: 640px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+
+        .preheader { display: none; color: transparent; visibility: hidden; opacity: 0; height: 0; }
+
+        .email-header {
+            padding: 18px 24px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+            text-decoration: none;
+        }
+
+        .countdown {
+            font-weight: 900;
+            color: #111827;
+            font-variant-numeric: tabular-nums;
+            background: #fff6f9;
+            border: 2px solid rgba(249,81,136,0.18);
+            border-radius: 999px;
+            padding: 8px 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .countdown .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); display: inline-block; }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 34px 28px;
+        }
+        .hero h1 { margin: 0 0 6px 0; font-size: 30px; line-height: 1.2; font-weight: 900; letter-spacing: -0.5px; }
+        .hero p { margin: 0; opacity: 0.95; font-weight: 700; }
+
+        .email-body { padding: 28px; }
+
+        /* Map + marquee (preview only) */
+        .map-wrap { position: relative; height: 220px; overflow: hidden; border-radius: 0; margin: 0 0 6px 0; }
+        .bleed { margin-left: -28px; margin-right: -28px; }
+        .map-bg { position: absolute; inset: 0; background: url('hallam.png') center/cover no-repeat; filter: brightness(0.75) contrast(1.05); }
+        .map-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(249,81,136,0.25), rgba(102,126,234,0.25)); }
+        .marquee { position: absolute; left: 0; right: 0; bottom: 14px; display:flex; gap:12px; animation: marquee 18s linear infinite; padding: 0 10px; }
+        @keyframes marquee { 0%{ transform: translateX(0);} 100%{ transform: translateX(-50%);} }
+        .mini-card { flex: 0 0 140px; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-radius: 12px; padding: 10px; box-shadow: 0 6px 18px rgba(0,0,0,0.18); text-align:center; }
+        .mini-card img { width: 100%; height: 90px; object-fit: cover; border-radius: 8px; display:block; margin-bottom:6px; }
+        .mini-card span { font-size: 12px; font-weight: 800; color: #1f2937; }
+
+        .highlight {
+            background: #fff6f9;
+            border: 2px solid rgba(249, 81, 136, 0.18);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #c41e5e;
+        }
+
+        /* Quote summary (mirrors transfer screen styling) */
+        .summary-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; margin-bottom:22px; }
+        .summary-card { border-radius: 14px; padding: 18px; color:#111827; }
+        .summary-card.retail { background: linear-gradient(135deg,#f9fafb,#ffffff); border: 2px solid #e5e7eb; }
+        .summary-card.trade { background: linear-gradient(135deg,#d1fae5,#ffffff); border: 2px solid #a7f3d0; }
+        .summary-card.saving { background: linear-gradient(135deg,#fff0f5,#ffffff); border: 2px solid rgba(249,81,136,0.45); }
+        .summary-label { font-size: 12px; font-weight: 800; letter-spacing: 0.4px; color: #6b7280; margin: 0 0 6px 0; }
+        .summary-value { font-size: 22px; font-weight: 900; margin: 0; color: #111827; letter-spacing:-0.3px; }
+
+        .cta {
+            display: inline-block;
+            padding: 14px 26px;
+            background: var(--primary);
+            color: var(--white) !important;
+            text-decoration: none;
+            font-weight: 800;
+            border-radius: 999px;
+            letter-spacing: 0.2px;
+            box-shadow: 0 10px 24px rgba(249, 81, 136, 0.25);
+        }
+        .cta:hover { background: var(--primary-dark); }
+
+        .cta-secondary {
+            display: inline-block;
+            padding: 12px 22px;
+            background: #ffffff;
+            color: var(--primary) !important;
+            text-decoration: none;
+            font-weight: 800;
+            border-radius: 999px;
+            border: 2px solid var(--primary);
+        }
+
+        .products-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 22px 0 6px 0;
+        }
+        .product {
+            background: #ffffff;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .product img { width: 100%; display: block; height: 140px; object-fit: cover; }
+        .product .pinfo { padding: 10px 12px; }
+        .brand { font-size: 10px; color: var(--primary); font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+        .pname { font-size: 14px; font-weight: 800; margin: 6px 0 4px 0; }
+        .pprice { font-size: 16px; font-weight: 900; color: var(--primary); }
+
+        .spacer { height: 16px; }
+        .divider { height: 1px; background: #eee; margin: 22px 0; }
+
+        .email-footer { padding: 20px 28px 28px 28px; color: #6b7280; font-size: 12px; }
+        .muted { color: #9aa1aa; }
+
+        @media (max-width: 640px) {
+            .preview-wrap { padding: 16px; }
+            .email-card { border-radius: 14px; }
+            .hero { padding: 24px 20px; }
+            .email-body { padding: 20px; }
+            .bleed { margin-left: -20px; margin-right: -20px; }
+            .summary-grid { grid-template-columns: 1fr; }
+            .products-row { grid-template-columns: 1fr 1fr; }
+            .product img { height: 120px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="preview-wrap">
+        <!-- visually hidden preheader text -->
+        <div class="preheader">Your quote is ready. Save with your exclusive trade discount.</div>
+
+        <div class="email-card">
+            <div class="email-header">
+                <a class="logo" href="#">Quotu</a>
+                <div class="countdown"><span class="dot"></span><span id="timer">23:59:59</span> left on your quote</div>
+            </div>
+
+            <div class="hero">
+                 <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h1>Your quote is ready</h1>
+                    <p>Quote #<strong>f95188</strong> • Created today</p>
+                </div>
+            </div>
+
+            <div class="email-body">
+                <!-- Map with marquee (brand-aligned with transfer screen) -->
+                <div class="map-wrap bleed">
+                    <div class="map-bg"></div>
+                    <div class="map-overlay"></div>
+                    <div class="marquee">
+                        <div class="mini-card"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200&h=150&fit=crop&crop=center" alt="Pendant"></div>
+                        <div class="mini-card"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=200&h=150&fit=crop&crop=center" alt="Table"></div>
+                        <div class="mini-card"><img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=200&h=150&fit=crop&crop=center" alt="Chair"></div>
+                        <div class="mini-card"><img src="https://images.unsplash.com/photo-1600166898405-da9535204843?w=200&h=150&fit=crop&crop=center" alt="Lamp"></div>
+                        <div class="mini-card"><img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=200&h=150&fit=crop&crop=center" alt="Sideboard"></div>
+                        <!-- duplicate for seamless scroll -->
+                        <div class="mini-card"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200&h=150&fit=crop&crop=center" alt="Pendant"></div>
+                        <div class="mini-card"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=200&h=150&fit=crop&crop=center" alt="Table"></div>
+                        <div class="mini-card"><img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=200&h=150&fit=crop&crop=center" alt="Chair"></div>
+                    </div>
+                </div>
+
+                <div class="highlight">You’re saving with Quotu thanks to <strong>Demo User</strong>. Complete your purchase in a few clicks.</div>
+
+                <div class="summary-grid">
+                    <div class="summary-card retail">
+                        <p class="summary-label">RETAIL PRICE</p>
+                        <p class="summary-value">£2,500</p>
+                    </div>
+                    <div class="summary-card trade">
+                        <p class="summary-label">YOUR PRICE</p>
+                        <p class="summary-value">£1,875</p>
+                    </div>
+                    <div class="summary-card saving">
+                        <p class="summary-label">YOUR SAVING</p>
+                        <p class="summary-value">£625</p>
+                    </div>
+                    
+                </div>
+
+                <div class="spacer"></div>
+                <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                    <a href="#" class="cta">View your quote</a>
+                    <a href="#" class="cta-secondary">Transfer to retailer</a>
+                </div>
+                <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                    <span style="font-weight:700; color:#4b5563;">Questions?</span>
+                    <a href="https://wa.me/?text=I%20have%20a%20question%20about%20my%20Quotu%20quote" target="_blank" class="cta-secondary" style="padding:8px 14px; display:inline-flex; align-items:center; gap:8px;">💬 WhatsApp</a>
+                    <a href="mailto:support@quotu.com?subject=Quote%20question" class="cta-secondary" style="padding:8px 14px; display:inline-flex; align-items:center; gap:8px;">✉️ Email</a>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- Advisor (moved up) -->
+                <p style="margin:16px 0 8px 0; font-weight:800;">Your advisor</p>
+                <div style="display:flex; gap:12px; align-items:center; margin-bottom: 14px;">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&h=120&fit=crop&crop=center" alt="Advisor" style="width:56px; height:56px; border-radius:50%; object-fit:cover; border:2px solid #eee;">
+                    <div>
+                        <div style="font-weight:900;">Demo User</div>
+                        <div style="color:#6b7280; font-weight:600; font-size:13px;">demo@example.com</div>
+                        <div style="color:#4b5563;">Here to help you complete your order and answer any questions.</div>
+                    </div>
+                </div>
+
+                <!-- Removed customer information block per request -->
+
+                <div style="height:8px;"></div>
+                <p style="font-weight:900; margin: 0 0 8px 0; letter-spacing:-0.2px;">Most popular with this quote</p>
+                <p style="margin:0; color:#6b7280; font-weight:600;">Products customers often pair with similar projects</p>
+                <div class="products-row">
+                    <div class="product">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=640&h=480&fit=crop&crop=center" alt="Pendant Light">
+                        <div class="pinfo">
+                            <div class="brand">Modern Lighting Co.</div>
+                            <div class="pname">Modern Pendant Light</div>
+                            <div class="pprice">£89</div>
+                        </div>
+                    </div>
+                    <div class="product">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=640&h=480&fit=crop&crop=center" alt="Coffee Table">
+                        <div class="pinfo">
+                            <div class="brand">Eco Furniture</div>
+                            <div class="pname">Oak Coffee Table</div>
+                            <div class="pprice">£245</div>
+                        </div>
+                    </div>
+                    <div class="product">
+                        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=640&h=480&fit=crop&crop=center" alt="Cushions">
+                        <div class="pinfo">
+                            <div class="brand">Artisan Textiles</div>
+                            <div class="pname">Velvet Cushions</div>
+                            <div class="pprice">£34</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- removed "Why customers" section per request -->
+            </div>
+
+            <div class="email-footer">
+                <p class="muted" style="margin:0;">You received this because a quote was created on Quotu. © 2025 Quotu</p>
+            </div>
+        </div>
+    </div>
+<script>
+// Simple countdown to 24h from now (preview). In production, set a fixed expiry.
+(function(){
+  const el = document.getElementById('timer');
+  const end = Date.now() + 24*60*60*1000;
+  function pad(n){ return n.toString().padStart(2,'0'); }
+  function tick(){
+    const diff = Math.max(0, end - Date.now());
+    const h = Math.floor(diff/3_600_000);
+    const m = Math.floor((diff%3_600_000)/60_000);
+    const s = Math.floor((diff%60_000)/1000);
+    if (el) el.textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
+    if (diff>0) requestAnimationFrame(tick);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>
+
+

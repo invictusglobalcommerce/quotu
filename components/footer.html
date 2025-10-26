@@ -1,0 +1,78 @@
+<style>
+  .footer{position:relative;background:linear-gradient(135deg,#f95188 0%,#ff6a9d 100%);color:#fff;overflow:hidden;margin-top:60px}
+  .footer-parallax{padding:70px 28px 28px;position:relative;z-index:2}
+  .footer-content{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px;margin-bottom:30px}
+  .footer-section h3{font-size:24px;font-weight:800;margin-bottom:25px;letter-spacing:-0.5px}
+  .footer-section ul{list-style:none}
+  .footer-section ul li{margin-bottom:15px}
+  .footer-section ul li a{color:#fff;text-decoration:none;font-size:16px;font-weight:500;opacity:0.9;transition:all .3s ease;display:inline-block}
+  .footer-section ul li a:hover{opacity:1;transform:translateX(5px)}
+  .footer-social{display:flex;gap:14px;flex-wrap:wrap}
+  .footer-social a{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;border:2px solid rgba(255,255,255,0.35);padding:8px 12px;border-radius:999px;opacity:.95;transition:all .25s ease}
+  .footer-social a:hover{opacity:1;transform:translateY(-2px);background:rgba(255,255,255,0.12)}
+  .icon-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background:rgba(255,255,255,0.12);border:2px solid rgba(255,255,255,0.35);font-size:11px;font-weight:900}
+  .lang-select{appearance:none;-webkit-appearance:none;background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.35);padding:10px 14px;border-radius:12px;font-weight:700;min-width:180px}
+  .lang-select option{color:#1a1a1a}
+  .footer-logo{font-size:48px;font-weight:900;margin-bottom:20px;letter-spacing:-1px}
+  .footer-tagline{font-size:18px;opacity:0.9;line-height:1.6}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.2);padding:30px 0;text-align:center;font-size:14px;opacity:0.8}
+  .footer-background{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;opacity:0.1}
+  .footer-circle{position:absolute;border-radius:50%;background:#fff}
+  .footer-circle-1{width:360px;height:360px;top:-180px;right:-90px;animation:fc1 10s cubic-bezier(.55,.02,.35,.97) infinite alternate}
+  .footer-circle-2{width:280px;height:280px;bottom:-140px;left:-40px;animation:fc2 12s cubic-bezier(.55,.02,.35,.97) infinite alternate-reverse}
+  .footer-circle-3{width:220px;height:220px;top:45%;left:28%;animation:fc3 8s cubic-bezier(.55,.02,.35,.97) infinite alternate}
+  @keyframes fc1 { 0%{ transform: translate(0,0) scale(1)} 50%{ transform: translate(-60px,45px) scale(1.06)} 100%{ transform: translate(80px,-35px) scale(0.95)} }
+  @keyframes fc2 { 0%{ transform: translate(0,0) scale(1)} 50%{ transform: translate(70px,-50px) scale(1.08)} 100%{ transform: translate(-90px,40px) scale(0.94)} }
+  @keyframes fc3 { 0%{ transform: translate(0,0) scale(1)} 50%{ transform: translate(55px,35px) scale(1.07)} 100%{ transform: translate(-65px,-30px) scale(0.93)} }
+  @media (max-width:768px){.footer-content{grid-template-columns:1fr;gap:40px}.footer-parallax{padding:80px 20px 40px}}
+</style>
+
+<footer class="footer">
+  <div class="footer-background">
+    <div class="footer-circle footer-circle-1"></div>
+    <div class="footer-circle footer-circle-2"></div>
+    <div class="footer-circle footer-circle-3"></div>
+  </div>
+  <div class="footer-parallax" id="footer-parallax">
+    <div class="footer-content">
+      <div class="footer-section">
+        <div class="footer-logo">Quotu</div>
+        <p class="footer-tagline">Get instant, transparent quotes for any service. Fast, simple, and reliable.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="#faq">FAQ</a></li>
+            <li><a href="#privacy">Privacy Policy</a></li>
+            <li><a href="cookies.html">Cookies Policy</a></li>
+            <li><a href="accessibility.html">Accessibility</a></li>
+            <li><a href="modern-slavery.html">Modern Slavery</a></li>
+            <li><a href="#terms">Terms of Service</a></li>
+        </ul>
+      </div>
+        <div class="footer-section">
+          <h3>Connect</h3>
+          <div class="footer-social">
+            <a href="https://facebook.com/quotu" target="_blank" rel="noopener" aria-label="Facebook"><span class="icon-badge">FB</span><span>Facebook</span></a>
+            <a href="https://x.com/quotu" target="_blank" rel="noopener" aria-label="X (Twitter)"><span class="icon-badge">X</span><span>X</span></a>
+            <a href="https://linkedin.com/company/quotu" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="icon-badge">in</span><span>LinkedIn</span></a>
+            <a href="https://instagram.com/quotu" target="_blank" rel="noopener" aria-label="Instagram"><span class="icon-badge">IG</span><span>Instagram</span></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h3>Language</h3>
+          <select id="footerLangSelect" class="lang-select" aria-label="Language selector">
+            <option value="en">🇬🇧 English</option>
+            <option value="fr">🇫🇷 Français</option>
+            <option value="de">🇩🇪 Deutsch</option>
+            <option value="es">🇪🇸 Español</option>
+          </select>
+        </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Quotu. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+

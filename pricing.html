@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+    <meta name="description" content="Quotu pricing plans - Fair, transparent pricing for integrated affiliate networks." />
+    <title>Pricing - Quotu</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #f95188;
+            --primary-dark: #e63d73;
+            --primary-light: #ff6a9d;
+            --white: #ffffff;
+            --black: #1a1a1a;
+            --gray: #666666;
+            --light-gray: #f5f5f5;
+            --border: #e5e5e5;
+            --shadow: 0 8px 30px rgba(249, 81, 136, 0.15);
+            --shadow-lg: 0 20px 60px rgba(249, 81, 136, 0.2);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--white);
+            color: var(--black);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 36px;
+            left: 0;
+            right: 0;
+            padding: 16px 32px;
+            background: var(--white);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            backdrop-filter: saturate(180%) blur(12px);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 44px;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: -1px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .logo-sub {
+            font-size: 12px;
+            font-weight: 700;
+            color: #6b7280;
+            line-height: 1;
+            margin-top: 2px;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            background: rgba(249, 81, 136, 0.05);
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+            background: rgba(249, 81, 136, 0.1);
+        }
+
+        .header-cta {
+            padding: 14px 28px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(249, 81, 136, 0.3);
+        }
+
+        .header-cta:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Ticker Tape */
+        .ticker {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--primary);
+            color: #ffffff;
+            overflow: hidden;
+            white-space: nowrap;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            z-index: 1100;
+        }
+        .ticker-track {
+            display: inline-block;
+            padding: 8px 0;
+            animation: ticker-scroll 48s linear infinite;
+        }
+        .ticker-item { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 10px; 
+            font-weight: 800; 
+            font-size: 13px; 
+            letter-spacing: 0.3px; 
+            margin-right: 40px; 
+        }
+        .ticker-item .dot { width: 6px; height: 6px; background: #f95188; border-radius: 999px; display: inline-block; }
+        @keyframes ticker-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 140px 40px 80px;
+            text-align: center;
+            background: linear-gradient(135deg, #fff0f5 0%, var(--white) 50%, #f0f4ff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(249, 81, 136, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-100px, 50px); }
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 8vw, 80px);
+            font-weight: 900;
+            margin-bottom: 25px;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 50%, #667eea 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero p {
+            font-size: clamp(20px, 3vw, 26px);
+            color: var(--gray);
+            max-width: 800px;
+            margin: 0 auto 50px;
+            line-height: 1.7;
+            font-weight: 500;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Value Proposition Banner */
+        .value-banner {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            padding: 40px 50px;
+            margin: 0 auto 80px;
+            max-width: 1100px;
+            border-radius: 24px;
+            color: var(--white);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .value-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .value-banner::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .value-banner h3 {
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+            letter-spacing: -0.5px;
+        }
+
+        .value-banner p {
+            font-size: 17px;
+            line-height: 1.8;
+            opacity: 0.95;
+            position: relative;
+            z-index: 2;
+            font-weight: 500;
+        }
+
+        .value-banner strong {
+            font-weight: 900;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 60px auto 80px;
+            max-width: 900px;
+            padding: 0 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(249, 81, 136, 0.1);
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 12px;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--black);
+            line-height: 1.4;
+        }
+
+        /* Pricing Toggle */
+        .pricing-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 60px auto 40px;
+            max-width: 400px;
+        }
+
+        .toggle-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--black);
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .toggle-label.active {
+            opacity: 1;
+            color: var(--primary);
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 32px;
+            background: #e5e7eb;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .toggle-switch.active {
+            background: var(--primary);
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 28px;
+            height: 28px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .toggle-switch.active .toggle-slider {
+            transform: translateX(28px);
+        }
+
+        .annual-discount {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-left: 10px;
+        }
+
+        /* Pricing Cards Container */
+        .pricing-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px 100px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(260px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        /* Pricing Card */
+        .pricing-card {
+            background: var(--white);
+            border: 3px solid var(--border);
+            border-radius: 24px;
+            padding: 45px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: visible;
+        }
+
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .pricing-card:hover::before {
+            opacity: 1;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-12px);
+            box-shadow: 0 30px 80px rgba(249, 81, 136, 0.25);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--primary);
+            border-width: 3px;
+            box-shadow: 0 20px 60px rgba(249, 81, 136, 0.2);
+            background: linear-gradient(180deg, #fff5f8 0%, var(--white) 100%);
+        }
+
+        .pricing-card.featured::before {
+            opacity: 0;
+            height: 0;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -24px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 25px rgba(249, 81, 136, 0.4);
+            animation: pulse 2s ease-in-out infinite;
+            white-space: nowrap;
+            z-index: 2;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .plan-name {
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--black) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        .plan-desc {
+            font-size: 16px;
+            color: var(--gray);
+            margin-bottom: 35px;
+            line-height: 1.7;
+            min-height: 50px;
+            font-weight: 500;
+        }
+
+        .plan-price {
+            margin-bottom: 12px;
+        }
+
+        .price-main {
+            font-size: 72px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -3px;
+            line-height: 1;
+            display: inline-block;
+        }
+
+        .price-sub {
+            font-size: 18px;
+            color: var(--gray);
+            font-weight: 700;
+            display: block;
+            margin-top: 8px;
+        }
+
+        .price-detail {
+            font-size: 15px;
+            color: var(--gray);
+            margin-bottom: 35px;
+            padding-bottom: 35px;
+            border-bottom: 2px solid var(--light-gray);
+            font-weight: 600;
+        }
+
+        .plan-cta {
+            width: 100%;
+            padding: 20px;
+            border-radius: 50px;
+            font-size: 17px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 3px solid transparent;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            margin-bottom: 35px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            box-shadow: 0 10px 30px rgba(249, 81, 136, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(249, 81, 136, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary);
+            border: 3px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(249, 81, 136, 0.4);
+        }
+
+        .features-list {
+            flex: 1;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: start;
+            gap: 15px;
+            margin-bottom: 18px;
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--gray);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateX(5px);
+        }
+
+        .feature-item:hover .feature-check {
+            transform: scale(1.2);
+        }
+
+        .feature-check {
+            color: var(--primary);
+            font-size: 22px;
+            flex-shrink: 0;
+            font-weight: 900;
+            transition: transform 0.3s ease;
+        }
+
+        /* Comparison Table */
+        .comparison-section {
+            margin-top: 100px;
+            padding-top: 80px;
+            border-top: 3px solid var(--light-gray);
+            position: relative;
+        }
+
+        .comparison-section::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+        }
+
+        .comparison-title {
+            font-size: 48px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 60px;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, var(--black) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-bottom: 80px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #fff0f5 0%, #f5f5f5 100%);
+            padding: 25px;
+            font-weight: 900;
+            font-size: 17px;
+            text-align: left;
+            border-bottom: 3px solid var(--primary);
+            color: var(--black);
+            letter-spacing: -0.5px;
+        }
+
+        .comparison-table th:first-child {
+            border-radius: 16px 0 0 0;
+        }
+
+        .comparison-table th:last-child {
+            border-radius: 0 16px 0 0;
+        }
+
+        .comparison-table td {
+            padding: 22px 25px;
+            border-bottom: 1px solid var(--border);
+            font-size: 16px;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .comparison-table tr:hover td {
+            background: #fafafa;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:last-child td:first-child {
+            border-radius: 0 0 0 16px;
+        }
+
+        .comparison-table tr:last-child td:last-child {
+            border-radius: 0 0 16px 0;
+        }
+
+        .comparison-table td:first-child {
+            font-weight: 700;
+            color: var(--black);
+            background: #fafafa;
+        }
+
+        .comparison-table tr:hover td:first-child {
+            background: #f0f0f0;
+        }
+
+        .check-icon {
+            color: var(--primary);
+            font-size: 24px;
+            font-weight: 900;
+            transition: transform 0.3s ease;
+        }
+
+        .comparison-table tr:hover .check-icon {
+            transform: scale(1.2);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 100px 40px;
+            position: relative;
+        }
+
+        .faq-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(249, 81, 136, 0.03) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .faq-title {
+            font-size: 48px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 60px;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, var(--black) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 2;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border: 3px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: var(--white);
+            position: relative;
+            z-index: 2;
+        }
+
+        .faq-item:hover {
+            border-color: var(--primary);
+            transform: translateX(10px);
+            box-shadow: 0 15px 40px rgba(249, 81, 136, 0.15);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 28px 30px;
+            background: var(--white);
+            border: none;
+            text-align: left;
+            font-size: 19px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            color: var(--black);
+        }
+
+        .faq-question:hover {
+            color: var(--primary);
+        }
+
+        .faq-arrow {
+            font-size: 24px;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            color: var(--primary);
+            font-weight: 900;
+        }
+
+        .faq-item.active .faq-arrow {
+            transform: rotate(180deg);
+        }
+
+        .faq-item.active .faq-question {
+            color: var(--primary);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 600px;
+        }
+
+        .faq-answer-content {
+            padding: 0 30px 30px;
+            color: var(--gray);
+            line-height: 1.9;
+            font-size: 16px;
+            font-weight: 500;
+            background: linear-gradient(180deg, #fafafa 0%, var(--white) 100%);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            max-width: 1000px;
+            margin: 100px auto;
+            padding: 80px 50px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 32px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(249, 81, 136, 0.3);
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -15%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .cta-section::after {
+            content: '';
+            position: absolute;
+            bottom: -40%;
+            left: -20%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        .cta-title {
+            font-size: 56px;
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 25px;
+            letter-spacing: -2px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-subtitle {
+            font-size: 22px;
+            color: var(--white);
+            opacity: 0.95;
+            margin-bottom: 45px;
+            line-height: 1.6;
+            font-weight: 500;
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-button {
+            padding: 22px 50px;
+            font-size: 18px;
+            font-weight: 900;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 3px solid transparent;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-button.primary {
+            background: var(--white);
+            color: var(--primary);
+            border-color: var(--white);
+        }
+
+        .cta-button.primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(255, 255, 255, 0.4);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            color: var(--white);
+            border-color: var(--white);
+        }
+
+        .cta-button.secondary:hover {
+            background: var(--white);
+            color: var(--primary);
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 80px 40px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .footer::after {
+            content: '';
+            position: absolute;
+            bottom: -40%;
+            left: -15%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .footer-logo {
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+            letter-spacing: -2px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .pricing-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .header {
+                padding: 15px 20px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .header-nav {
+                display: none;
+            }
+
+            .hero {
+                padding: 120px 20px 60px;
+            }
+
+            .pricing-container {
+                padding: 0 20px 60px;
+            }
+
+            .pricing-grid { grid-template-columns: 1fr; }
+
+            .comparison-table {
+                display: none;
+            }
+
+            .faq-section {
+                padding: 60px 20px;
+            }
+
+            .value-banner {
+                margin: 0 20px 60px;
+                padding: 25px 20px;
+            }
+
+            .cta-section {
+                margin: 60px 20px;
+                padding: 50px 30px;
+            }
+
+            .cta-title {
+                font-size: 36px;
+            }
+
+            .cta-subtitle {
+                font-size: 18px;
+                margin-bottom: 35px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .cta-button {
+                padding: 18px 40px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <script>(function(){if(window.__DEV_BAR)return;window.__DEV_BAR=true;var b=document.createElement('div');b.style.cssText='position:fixed;top:0;left:0;right:0;background:#111827;color:#fff;padding:6px 10px;font-size:12px;z-index:5000;display:flex;gap:12px;align-items:center';b.innerHTML='<strong style="color:#fff">Dev:</strong> <a href="index.html" style="color:#f95188;text-decoration:none">Dashboard</a> | <a href="brand-admin.html" style="color:#f95188;text-decoration:none">Brand Admin</a> | <a href="brands.html" style="color:#f95188;text-decoration:none">Brands</a> | <a href="client.html" style="color:#f95188;text-decoration:none">Client</a> | <a href="email.html" style="color:#f95188;text-decoration:none">Email</a> | <a href="partners.html" style="color:#f95188;text-decoration:none">Partners</a> | <a href="pricing.html" style="color:#f95188;text-decoration:none">Pricing</a> | <a href="b2c.html" style="color:#f95188;text-decoration:none">B2C</a>';document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(b);});})();</script>
+    <!-- Ticker Tape -->
+    <div class="ticker">
+        <div class="ticker-track">
+            <span class="ticker-item"><span class="dot"></span> <strong>Start from no monthly fee</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>B2B2C Made Simple</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>Partners not affiliates</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>B2B2C Made Simple</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>Free trial — no commitment required for 7 days</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>B2B2C Made Simple</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>Made for brands</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>B2B2C Made Simple</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>Serve your trade</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>B2B2C Made Simple</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>Close more deals</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>B2B2C Made Simple</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>Streamline admin</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>B2B2C Made Simple</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>No development required</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>B2B2C Made Simple</strong></span>
+            <!-- repeat to ensure seamless scroll -->
+            <span class="ticker-item"><span class="dot"></span> <strong>Start from no monthly fee</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>B2B2C Made Simple</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>Partners not affiliates</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>B2B2C Made Simple</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>Free trial — no commitment required for 7 days</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>B2B2C Made Simple</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>Made for brands</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>B2B2C Made Simple</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>Serve your trade</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>B2B2C Made Simple</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>Close more deals</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>B2B2C Made Simple</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>Streamline admin</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>B2B2C Made Simple</strong></span>
+            <span class="ticker-item"><span class="dot"></span> <strong>No development required</strong></span>
+        </div>
+    </div>
+    <!-- Header -->
+    <!-- Shared Header -->
+    <div id="shared-header"></div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Reward your trade professionals</h1>
+        <p>Quotu simplifies the purchase process for your professional audience. Your most valuable influencers and partners are likely to be your trade buyers.</p>
+        
+        <div class="value-banner">
+            <h3>🎯 Reward them for bringing you business</h3>
+            <p>Your most valuable influencers and partners are likely to be your trade buyers. Reward them for bringing you business, then leverage the affiliate network to scale further.</p>
+        </div>
+        
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">70%</div>
+                <div class="stat-label">Professional audience value of market</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">3x</div>
+                <div class="stat-label">Higher conversion with trade professionals</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">85%</div>
+                <div class="stat-label">Customer retention through trade network</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Toggle -->
+    <div class="pricing-toggle">
+        <span class="toggle-label active" id="monthly-label">Monthly</span>
+        <div class="toggle-switch" id="pricing-toggle" onclick="togglePricing()">
+            <div class="toggle-slider"></div>
+        </div>
+        <span class="toggle-label" id="annual-label">Annual</span>
+        <span class="annual-discount">Save 30%</span>
+    </div>
+
+    <!-- Pricing Cards -->
+    <div class="pricing-container">
+        <div class="pricing-grid">
+            <!-- Free Plan -->
+            <div class="pricing-card">
+                <div class="plan-name">Free</div>
+                <div class="plan-desc">Get started and reward your trade professionals</div>
+                <div class="plan-price">
+                    <div class="price-main">15%</div>
+                    <div class="price-sub">new customer orders</div>
+                </div>
+                <div class="price-detail monthly-price">5% on registered customers + £0/month</div>
+                <div class="price-detail annual-price" style="display: none;">5% on registered customers + £0/month</div>
+                <a href="mailto:hello@quotu.com" class="plan-cta btn-secondary">Start Free</a>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span>15% on new customer orders</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span>5% commission on anyone already registered</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span>Automated commission tracking</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span>Quotu branded quotes</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span>Basic analytics dashboard</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Starter Plan -->
+            <div class="pricing-card">
+                <div class="plan-name">Starter</div>
+                <div class="plan-desc">Perfect for rewarding your trade professionals</div>
+                <div class="plan-price">
+                    <div class="price-main">10%</div>
+                    <div class="price-sub">new customer orders</div>
+                </div>
+                <div class="price-detail monthly-price">5% on registered customers + £15/month</div>
+                <div class="price-detail annual-price" style="display: none;">5% on registered customers + £10.50/month</div>
+                <a href="mailto:hello@quotu.com" class="plan-cta btn-secondary">Choose Starter</a>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span>10% on new customer orders</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span>5% commission on anyone already registered</span>
+                    </div>
+                    <div class="feature-item monthly-price">
+                        <span class="feature-check">✓</span>
+                        <span>£15/month platform fee</span>
+                    </div>
+                    <div class="feature-item annual-price" style="display: none;">
+                        <span class="feature-check">✓</span>
+                        <span>£10.50/month platform fee (annual)</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span>Full Shopify integration</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span>Comprehensive quote management solution</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span>Allow trade customers to share their discount</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span>Basic analytics dashboard</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span>Quotu branded quotes</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Growth Plan -->
+            <div class="pricing-card featured">
+                <div class="popular-badge">Most Popular</div>
+                <div class="plan-name">Growth</div>
+                <div class="plan-desc">Scale your trade professional network</div>
+                <div class="plan-price">
+                    <div class="price-main">5%</div>
+                    <div class="price-sub">new customer orders</div>
+                </div>
+                <div class="price-detail monthly-price">2.5% on registered customers + £99/month</div>
+                <div class="price-detail annual-price" style="display: none;">2.5% on registered customers + £69.30/month</div>
+                <a href="mailto:hello@quotu.com" class="plan-cta btn-primary">Get Started</a>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span><strong>5% on new customer orders</strong></span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span><strong>2.5% commission on anyone already registered</strong></span>
+                    </div>
+                    <div class="feature-item monthly-price">
+                        <span class="feature-check">✓</span>
+                        <span>£99/month platform fee</span>
+                    </div>
+                    <div class="feature-item annual-price" style="display: none;">
+                        <span class="feature-check">✓</span>
+                        <span>£69.30/month platform fee (annual)</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span>Simple B2B</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span><strong>Everything in Starter, plus:</strong></span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span>Multi-currency support</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span>Pink or Black branding</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span>Set custom discount levels</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enterprise Plan -->
+            <div class="pricing-card">
+                <div class="plan-name">Enterprise</div>
+                <div class="plan-desc">Maximum efficiency for high-volume trade networks</div>
+                <div class="plan-price">
+                    <div class="price-main">2%</div>
+                    <div class="price-sub">new customer orders</div>
+                </div>
+                <div class="price-detail monthly-price">1% on registered customers + £499/month</div>
+                <div class="price-detail annual-price" style="display: none;">1% on registered customers + £349.30/month</div>
+                <a href="mailto:hello@quotu.com" class="plan-cta btn-secondary">Contact Sales</a>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span><strong>2% on new customer orders</strong></span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span><strong>1% commission on anyone already registered</strong></span>
+                    </div>
+                    <div class="feature-item monthly-price">
+                        <span class="feature-check">✓</span>
+                        <span>£249/month platform fee</span>
+                    </div>
+                    <div class="feature-item annual-price" style="display: none;">
+                        <span class="feature-check">✓</span>
+                        <span>£174.30/month platform fee (annual)</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span><strong>Everything in Growth, plus:</strong></span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span>Dedicated account manager</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span>Custom onboarding & training</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span>API access for custom integrations</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span>Custom branding</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span>White-label quote pages</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <span>Priority phone & chat support</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+            <h2 class="faq-title">Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>How is commission calculated?</span>
+                    <span class="faq-arrow">↓</span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Commission is calculated on ex-VAT net sales value after discounts, including shipping. This means you only pay commission on the actual revenue received, not on orders that get returned, VAT. Quotu calculates who are new vs existing customers and charges half the fee on customers who have ever previously bought on your store.
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>Can I switch plans later?</span>
+                    <span class="faq-arrow">↓</span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Absolutely! You can upgrade or downgrade your plan at any time. Changes take effect at the start of your next billing period.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>How does Quotu help trade professionals?</span>
+                    <span class="faq-arrow">↓</span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Quotu simplifies the purchase process for your professional audience. Your trade professionals can share their discounts with end customers, set custom discount levels, and earn commission for bringing you new business. They can also manage and track projects, and Quotu will remind the end customer to approve or purchase the quote - saving awkward chasing for payment. Quotu also can reserve the stock and hold pricing until the quote expires, so the professional has confidence in working with you. This creates a win-win relationship that rewards your most valuable partners.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>Is there a minimum contract period?</span>
+                    <span class="faq-arrow">↓</span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        No lock-in contracts. You can cancel at any time. We believe in earning your business every month through great service and fair pricing.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>What's included in the Shopify integration?</span>
+                    <span class="faq-arrow">↓</span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Full integration with your Shopify store, including automatic product syncing, trade pricing management, affiliate tracking, quote generation, and seamless checkout. Everything runs natively within Shopify - no separate systems to manage.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+        <h2 class="cta-title">Ready to Transform Your Sales?</h2>
+        <p class="cta-subtitle">
+            Join the Quotu network and turn your trade professionals into a powerful sales channel. Start earning more with lower fees.
+        </p>
+        <div class="cta-buttons">
+            <a href="/partners.html" class="cta-button primary">Get Started Free</a>
+            <a href="/b2c.html" class="cta-button secondary">See a Demo</a>
+        </div>
+    </div>
+
+    <!-- Shared Footer -->
+    <div id="shared-footer"></div>
+
+    <script>
+        // inject shared header/footer
+        (async function(){
+          try {
+            const [headerRes, footerRes] = await Promise.all([
+              fetch('components/header.html'),
+              fetch('components/footer.html')
+            ]);
+            if (headerRes.ok) {
+              document.getElementById('shared-header').innerHTML = await headerRes.text();
+            }
+            if (footerRes.ok) {
+              document.getElementById('shared-footer').innerHTML = await footerRes.text();
+            }
+          } catch(e) { console.warn('Shared components failed to load', e); }
+        })();
+
+        // Fallback for environments where fetch of local files is blocked
+        (function(){
+          function injectFallback() {
+            const headerHost = document.getElementById('shared-header');
+            const footerHost = document.getElementById('shared-footer');
+            if (!headerHost || !footerHost) return;
+            if (headerHost.innerHTML.trim() === '') {
+              headerHost.innerHTML = `
+<style>
+  .global-ticker{position:fixed;top:0;left:0;right:0;background:#f95188;color:#fff;overflow:hidden;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,0.15);z-index:1100}
+  .global-ticker-track{display:inline-block;padding:8px 0;animation:global-ticker-scroll 48s linear infinite}
+  .global-ticker-item{display:inline-flex;align-items:center;gap:10px;font-weight:900;font-size:13px;letter-spacing:.3px;margin-right:40px}
+  .global-ticker-item .dot{width:6px;height:6px;background:#fff;border-radius:999px;display:inline-block}
+  @keyframes global-ticker-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+  .global-header{position:fixed;top:36px;left:0;right:0;padding:16px 32px;background:#fff;z-index:1099;border-bottom:1px solid rgba(0,0,0,0.06);backdrop-filter:saturate(180%) blur(12px)}
+  .global-header-content{display:flex;align-items:center;justify-content:space-between;max-width:1400px;margin:0 auto;gap:12px}
+  .global-logo{font-size:44px;font-weight:900;color:#f95188;letter-spacing:-1px;text-decoration:none;line-height:1}
+  .global-logo-sub{font-size:12px;font-weight:700;color:#6b7280;line-height:1;margin-top:2px}
+  .global-nav{display:flex;gap:24px;align-items:center}
+  .global-nav a{ text-decoration:none;color:#1a1a1a;font-weight:600;font-size:14px;transition:all .3s ease;position:relative;padding:8px 16px;border-radius:8px }
+  .global-nav a:hover{ color:#f95188; background:rgba(249,81,136,0.05) }
+  .global-nav a.active{ color:#f95188; background:rgba(249,81,136,0.1) }
+  .global-cta{ padding:14px 28px; background:linear-gradient(135deg,#f95188,#e63d73); color:#fff; border:none; border-radius:12px; font-weight:700; font-size:14px; text-decoration:none; display:inline-block; box-shadow:0 4px 15px rgba(249,81,136,.3) }
+  .global-cta:hover{ background:#e63d73 }
+</style>
+<div class=\"global-ticker\"><div class=\"global-ticker-track\">
+  <span class=\"global-ticker-item\"><span class=\"dot\"></span> <strong>Start from no monthly fee</strong></span>
+  <span class=\"global-ticker-item\"><span class=\"dot\"></span> <strong>B2B2C Made Simple</strong></span>
+  <span class=\"global-ticker-item\"><span class=\"dot\"></span> <strong>Partners not affiliates</strong></span>
+  <span class=\"global-ticker-item\"><span class=\"dot\"></span> <strong>B2B2C Made Simple</strong></span>
+  <span class=\"global-ticker-item\"><span class=\"dot\"></span> <strong>Free trial — no commitment required for 7 days</strong></span>
+  <span class=\"global-ticker-item\"><span class=\"dot\"></span> <strong>B2B2C Made Simple</strong></span>
+  <span class=\"global-ticker-item\"><span class=\"dot\"></span> <strong>Made for brands</strong></span>
+  <span class=\"global-ticker-item\"><span class=\"dot\"></span> <strong>B2B2C Made Simple</strong></span>
+  <span class=\"global-ticker-item\"><span class=\"dot\"></span> <strong>Serve your trade</strong></span>
+  <span class=\"global-ticker-item\"><span class=\"dot\"></span> <strong>B2B2C Made Simple</strong></span>
+  <span class=\"global-ticker-item\"><span class=\"dot\"></span> <strong>Close more deals</strong></span>
+  <span class=\"global-ticker-item\"><span class=\"dot\"></span> <strong>B2B2C Made Simple</strong></span>
+  <span class=\"global-ticker-item\"><span class=\"dot\"></span> <strong>Streamline admin</strong></span>
+  <span class=\"global-ticker-item\"><span class=\"dot\"></span> <strong>B2B2C Made Simple</strong></span>
+  <span class=\"global-ticker-item\"><span class=\"dot\"></span> <strong>No development required</strong></span>
+  <span class=\"global-ticker-item\"><span class=\"dot\"></span> <strong>B2B2C Made Simple</strong></span>
+</div></div>
+<header class=\"global-header\"><div class=\"global-header-content\">
+  <div><a href=\"b2c.html\" class=\"global-logo\">Quotu</a><div class=\"global-logo-sub\">“Kwoh-too”</div></div>
+  <nav class=\"global-nav\">
+    <a href=\"b2c.html\">Home</a>
+    <a href=\"partners.html\">Why Quotu</a>
+    <a href=\"pricing.html\" class=\"active\">Pricing</a>
+    <a href=\"#about\">About</a>
+    <a href=\"b2c.html\" class=\"global-cta\">Retrieve Quote</a>
+  </nav>
+</div></header>`;
+            }
+            if (footerHost.innerHTML.trim() === '') {
+              footerHost.innerHTML = `
+<footer class=\"footer\"><div class=\"footer-background\"><div class=\"footer-circle footer-circle-1\"></div><div class=\"footer-circle footer-circle-2\"></div><div class=\"footer-circle footer-circle-3\"></div></div><div class=\"footer-parallax\" id=\"footer-parallax\"><div class=\"footer-content\"><div class=\"footer-section\"><div class=\"footer-logo\">Quotu</div><p class=\"footer-tagline\">Get instant, transparent quotes for any service. Fast, simple, and reliable.</p></div><div class=\"footer-section\"><h3>Company</h3><ul><li><a href=\"#about\">About Us</a></li><li><a href=\"partners.html\">Partners</a></li><li><a href=\"#careers\">Careers</a></li><li><a href=\"#press\">Press</a></li></ul></div><div class=\"footer-section\"><h3>Support</h3><ul><li><a href=\"#contact\">Contact Us</a></li><li><a href=\"#faq\">FAQ</a></li><li><a href=\"#privacy\">Privacy Policy</a></li><li><a href=\"#terms\">Terms of Service</a></li></ul></div></div><div class=\"footer-bottom\"><p>&copy; 2025 Quotu. All rights reserved. Made with ❤️ for instant quotes.</p></div></div></footer>`;
+            }
+          }
+          if (location.protocol === 'file:') {
+            window.addEventListener('DOMContentLoaded', () => setTimeout(injectFallback, 50));
+          } else {
+            setTimeout(injectFallback, 500);
+          }
+        })();
+        function toggleFaq(button) {
+            const faqItem = button.parentElement;
+            const wasActive = faqItem.classList.contains('active');
+            
+            // Close all FAQs
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Open clicked FAQ if it wasn't already active
+            if (!wasActive) {
+                faqItem.classList.add('active');
+            }
+        }
+
+        function togglePricing() {
+            const toggle = document.getElementById('pricing-toggle');
+            const monthlyLabel = document.getElementById('monthly-label');
+            const annualLabel = document.getElementById('annual-label');
+            const monthlyPrices = document.querySelectorAll('.monthly-price');
+            const annualPrices = document.querySelectorAll('.annual-price');
+
+            const isAnnual = toggle.classList.contains('active');
+            
+            if (isAnnual) {
+                // Switch to monthly
+                toggle.classList.remove('active');
+                monthlyLabel.classList.add('active');
+                annualLabel.classList.remove('active');
+                monthlyPrices.forEach(el => el.style.display = 'block');
+                annualPrices.forEach(el => el.style.display = 'none');
+            } else {
+                // Switch to annual
+                toggle.classList.add('active');
+                monthlyLabel.classList.remove('active');
+                annualLabel.classList.add('active');
+                monthlyPrices.forEach(el => el.style.display = 'none');
+                annualPrices.forEach(el => el.style.display = 'block');
+            }
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Quotu – Email Creative Preview</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #f95188;
+            --primary-dark: #e63d73;
+            --primary-light: #ff6a9d;
+            --white: #ffffff;
+            --black: #1a1a1a;
+            --gray: #6b7280;
+            --light: #f5f5f7;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: #f5f6fa;
+            color: var(--black);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+        }
+
+        .preview-wrap {
+            max-width: 760px;
+            margin: 40px auto;
+            padding: 24px;
+        }
+
+        /* Email card (web preview) */
+        .email-card {
+            width: 100%;
+            max-width: 640px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+
+        .preheader { display: none; color: transparent; visibility: hidden; opacity: 0; height: 0; }
+
+        .email-header {
+            padding: 18px 24px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+            text-decoration: none;
+        }
+
+        .countdown {
+            font-weight: 900;
+            color: #111827;
+            font-variant-numeric: tabular-nums;
+            background: #fff6f9;
+            border: 2px solid rgba(249,81,136,0.18);
+            border-radius: 999px;
+            padding: 8px 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .countdown .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); display: inline-block; }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 18px 28px;
+        }
+        .hero h1 { margin: 0 0 6px 0; font-size: 30px; line-height: 1.2; font-weight: 900; letter-spacing: -0.5px; }
+        .hero p { margin: 0; opacity: 0.95; font-weight: 700; }
+
+        .email-body { padding: 30px 28px 28px 28px; }
+
+        /* Map + marquee (preview only) */
+        .map-wrap { position: relative; height: 220px; overflow: hidden; border-radius: 0; margin: 0 0 6px 0; }
+        .bleed { margin-left: -28px; margin-right: -28px; }
+        .map-bg { position: absolute; inset: 0; background: url('hallam.png') center/cover no-repeat; filter: brightness(0.75) contrast(1.05); }
+        .map-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(249,81,136,0.25), rgba(102,126,234,0.25)); }
+        .marquee { position: absolute; left: 0; right: 0; bottom: 14px; display:flex; gap:12px; animation: marquee 18s linear infinite; padding: 0 10px; }
+        @keyframes marquee { 0%{ transform: translateX(0);} 100%{ transform: translateX(-50%);} }
+        .mini-card { flex: 0 0 140px; background: rgba(255,255,255,0.95); backdrop-filter: blur(6px); border-radius: 10px; padding: 8px; box-shadow: 0 3px 10px rgba(0,0,0,0.12); text-align:center; border: none; }
+        .mini-card img { width: 100%; height: 90px; object-fit: cover; border-radius: 6px; display:block; margin: 0; border: 1px solid rgba(255,255,255,0.95); }
+        .mini-card span { font-size: 12px; font-weight: 800; color: #1f2937; }
+
+        .highlight {
+            background: #fff6f9;
+            border: 2px solid rgba(249, 81, 136, 0.18);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Quote summary */
+        .summary-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; margin-bottom:18px; }
+        .summary-card { border-radius: 14px; padding: 18px; }
+        .summary-card.retail { background: #111827; border: 2px solid #0f172a; color:#ffffff; }
+        .summary-card.trade { background: var(--primary); border: 2px solid var(--primary-dark); color:#ffffff; }
+        .summary-card.saving { background: #ffffff; border: 2px solid rgba(249,81,136,0.25); color: var(--primary); }
+        .summary-label { font-size: 12px; font-weight: 800; letter-spacing: 0.4px; margin: 0 0 6px 0; }
+        .summary-card.retail .summary-label { color: #e5e7eb; }
+        .summary-card.trade .summary-label { color: #ffffff; }
+        .summary-card.saving .summary-label { color: var(--primary); }
+        .summary-value { font-size: 22px; font-weight: 900; margin: 0; letter-spacing:-0.3px; }
+        .summary-card.retail .summary-value { color:#ffffff; }
+        .summary-card.trade .summary-value { color:#ffffff; }
+        .summary-card.saving .summary-value { color: var(--primary); }
+
+        /* Retro till receipt */
+        .receipt { background:#ffffff; border: 1px dashed #d1d5db; border-radius: 8px; padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; color:#111827; box-shadow: inset 0 1px 0 #fff, 0 2px 0 #f3f4f6; }
+        .receipt .r-title { text-align:center; font-weight:900; font-size:12px; letter-spacing: 1px; margin: 0 0 8px 0; }
+        .receipt .r-line { height:1px; background: repeating-linear-gradient(90deg, #e5e7eb, #e5e7eb 6px, transparent 6px, transparent 12px); margin:8px 0; }
+        .receipt .r-row { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; font-size:12px; }
+        .receipt .r-name { flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .receipt .r-qty { flex: 0 0 auto; width:50px; text-align:right; color:#6b7280; }
+        .receipt .r-price { flex: 0 0 auto; width:72px; text-align:right; font-weight:900; }
+        .receipt .r-sub { color:#6b7280; font-size:11px; }
+        .receipt .r-total { display:flex; justify-content:space-between; font-weight:900; font-size:13px; margin-top:6px; }
+
+        .cta {
+            display: inline-block;
+            padding: 14px 26px;
+            background: var(--primary);
+            color: var(--white) !important;
+            text-decoration: none;
+            font-weight: 800;
+            border-radius: 999px;
+            letter-spacing: 0.2px;
+            box-shadow: 0 10px 24px rgba(249, 81, 136, 0.25);
+        }
+        .cta:hover { background: var(--primary-dark); }
+
+        .cta-secondary {
+            display: inline-block;
+            padding: 12px 22px;
+            background: #ffffff;
+            color: var(--primary) !important;
+            text-decoration: none;
+            font-weight: 800;
+            border-radius: 999px;
+            border: 2px solid var(--primary);
+        }
+
+        .products-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 22px 0 6px 0;
+        }
+        .product {
+            background: #ffffff;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .product img { width: 100%; display: block; height: 140px; object-fit: cover; }
+        .product .pinfo { padding: 10px 12px; }
+        .brand { font-size: 10px; color: var(--primary); font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+        .pname { font-size: 14px; font-weight: 800; margin: 6px 0 4px 0; }
+        .pprice { font-size: 16px; font-weight: 900; color: var(--primary); }
+
+        .spacer { height: 18px; }
+        .divider { height: 1px; background: #eee; margin: 22px 0; }
+
+        .email-footer { padding: 20px 28px 28px 28px; color: #6b7280; font-size: 12px; }
+        .muted { color: var(--gray); }
+
+        @media (max-width: 640px) {
+            .preview-wrap { padding: 16px; }
+            .email-card { border-radius: 14px; }
+            .hero { padding: 24px 20px; }
+            .email-body { padding: 20px; }
+            .bleed { margin-left: -20px; margin-right: -20px; }
+            .summary-grid { grid-template-columns: 1fr; }
+            .products-row { grid-template-columns: 1fr 1fr; }
+            .product img { height: 120px; }
+        }
+    </style>
+</head>
+
+<body>
+    <script>(function(){if(window.__DEV_BAR)return;window.__DEV_BAR=true;var b=document.createElement('div');b.style.cssText='position:fixed;top:0;left:0;right:0;background:#111827;color:#fff;padding:6px 10px;font-size:12px;z-index:5000;display:flex;gap:12px;align-items:center';b.innerHTML='<strong style="color:#fff">Dev:</strong> <a href="index.html" style="color:#f95188;text-decoration:none">Dashboard</a> | <a href="brand-admin.html" style="color:#f95188;text-decoration:none">Brand Admin</a> | <a href="brands.html" style="color:#f95188;text-decoration:none">Brands</a> | <a href="client.html" style="color:#f95188;text-decoration:none">Client</a> | <a href="email.html" style="color:#f95188;text-decoration:none">Email</a> | <a href="partners.html" style="color:#f95188;text-decoration:none">Partners</a> | <a href="pricing.html" style="color:#f95188;text-decoration:none">Pricing</a> | <a href="b2c.html" style="color:#f95188;text-decoration:none">B2C</a>';document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(b);});})();</script>
+    <div class="preview-wrap">
+        <!-- visually hidden preheader text -->
+        <div class="preheader">Your quote is ready. Save with your exclusive trade discount.</div>
+
+        <div class="email-card">
+            <div class="email-header">
+                <div style="display:flex; flex-direction:column; gap:4px;">
+                    <div style="display:flex; align-items:center; gap:8px; line-height:0;">
+                        <img src="baked.webp" alt="Baked Tiles" style="height:28px; width:auto; display:block;">
+                        <span style="color: var(--primary); font-weight:900; font-size:20px; line-height:1;">×</span>
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&h=120&fit=crop&crop=center" alt="Kelly Parker" style="width:28px; height:28px; border-radius:50%; object-fit:cover; border:2px solid #eee;">
+                        <span style="color:#111827; font-weight:800; font-size:12px; margin-left:4px; display:flex; flex-direction:column; line-height:1.2;">
+                            <span>Kelly Parker</span>
+                            <span style="color:#6b7280; font-weight:700; font-size:11px;">kellyparker.com</span>
+                        </span>
+                    </div>
+                    <div style="font-size:12px; font-weight:700; color:#6b7280;">
+                        Powered by <span style="color: var(--primary);">Quotu</span>
+                    </div>
+                </div>
+                <a href="https://bakedtiles.co.uk/f95188" class="cta" style="padding:10px 18px;">Checkout now</a>
+            </div>
+
+            <div class="hero">
+                 <div class="hero-overlay"></div>
+                <div class="hero-content" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                    <div style="min-width:0;">
+                        <h1 style="margin:0;">Your quote is ready</h1>
+                        <p style="margin:4px 0 0 0; opacity:0.95; font-weight:700; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                            🔒 Pricing guaranteed until expiry
+                        </p>
+                        <p style="margin:2px 0 0 0; opacity:0.95; font-weight:700; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                            📦 Stock reserved until expiry
+                        </p>
+                    </div>
+                    <div style="font-weight:900; color:#ffffff;">
+                        <div style="font-size:12px; opacity:0.9; margin-bottom:2px; text-align:right;">Expires in</div>
+                        <div id="timer" style="font-size:22px; letter-spacing:0.5px;">00d 00h 00m 00s</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="email-body">
+                <!-- Map with marquee (brand-aligned with transfer screen) -->
+                <div class="map-wrap bleed" style="margin-top:-30px;">
+                    <div class="map-bg"></div>
+                    <div class="map-overlay"></div>
+                    <div class="marquee">
+                        <div class="mini-card"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200&h=150&fit=crop&crop=center" alt="Pendant"></div>
+                        <div class="mini-card"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=200&h=150&fit=crop&crop=center" alt="Table"></div>
+                        <div class="mini-card"><img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=200&h=150&fit=crop&crop=center" alt="Chair"></div>
+                        <div class="mini-card"><img src="https://images.unsplash.com/photo-1600166898405-da9535204843?w=200&h=150&fit=crop&crop=center" alt="Lamp"></div>
+                        <div class="mini-card"><img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=200&h=150&fit=crop&crop=center" alt="Sideboard"></div>
+                        <!-- duplicate for seamless scroll -->
+                        <div class="mini-card"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200&h=150&fit=crop&crop=center" alt="Pendant"></div>
+                        <div class="mini-card"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=200&h=150&fit=crop&crop=center" alt="Table"></div>
+                        <div class="mini-card"><img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=200&h=150&fit=crop&crop=center" alt="Chair"></div>
+                    </div>
+                </div>
+
+                <p style="font-weight:700; color: var(--primary); margin: 4px 0 12px 0;">Your saving with Baked Tiles thanks to <strong>Kelly Parker</strong>.</p>
+
+                <!-- Advisor moved up -->
+                <div style="display:flex; gap:12px; align-items:center; margin-bottom: 16px;">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&h=120&fit=crop&crop=center" alt="Kelly Parker" style="width:64px; height:64px; border-radius:50%; object-fit:cover; border:2px solid #eee;">
+                    <div>
+                        <div style="font-weight:900;">Kelly Parker</div>
+                        <div style="color:#6b7280; font-weight:600; font-size:13px;">kelly@kellyparker.com</div>
+                        <div style="color:#4b5563; margin-top:6px;">
+                            <div style="background:#f9fafb; border:1px solid #e5e7eb; border-radius:10px; padding:10px 12px;">
+                                I’m here to help you finalize your selection, answer product questions, and make sure your order is set up exactly as you want it. Reply to this email and I’ll get right back to you.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary-grid">
+                    <div class="summary-card retail">
+                        <p class="summary-label">RETAIL PRICE</p>
+                        <p class="summary-value">£2,441</p>
+                    </div>
+                    <div class="summary-card trade">
+                        <p class="summary-label">YOUR PRICE</p>
+                        <p class="summary-value">£1,875</p>
+                    </div>
+                    <div class="summary-card saving">
+                        <p class="summary-label">YOUR SAVING</p>
+                        <p class="summary-value">£566 <span style="font-size:11px; font-weight:900; color:#ffffff; background: var(--primary); padding:3px 8px; border-radius:999px; vertical-align:middle;">-25%</span></p>
+                    </div>
+                    
+                </div>
+
+                <!-- Retro till receipt -->
+                <div class="receipt" aria-label="Quote contents" style="margin-bottom:16px;">
+                    <p class="r-title">QUOTE CONTENTS</p>
+                    <div class="r-row"><span class="r-name">Wall Tiles – Marble Effect (m²)</span><span class="r-qty">20</span><span class="r-price">£1,780</span></div>
+                    <div class="r-sub">SKU: WT-ME-60 | Unit £89/m²</div>
+                    <div class="r-line"></div>
+                    <div class="r-row"><span class="r-name">Floor Tiles – Porcelain (m²)</span><span class="r-qty">8</span><span class="r-price">£520</span></div>
+                    <div class="r-sub">SKU: FT-PL-90 | Unit £65/m²</div>
+                    <div class="r-line"></div>
+                    <div class="r-row"><span class="r-name">Adhesive – Flexible Bag</span><span class="r-qty">4</span><span class="r-price">£96</span></div>
+                    <div class="r-sub">SKU: AD-FL-25 | Unit £24</div>
+                    <div class="r-line"></div>
+                    <div class="r-row"><span class="r-name">Grout – Light Grey</span><span class="r-qty">3</span><span class="r-price">£45</span></div>
+                    <div class="r-sub">SKU: GR-LG-10 | Unit £15</div>
+                    <div class="r-line"></div>
+                    <div class="r-total"><span>Subtotal</span><span>£2,441</span></div>
+                    <div class="r-total" style="font-weight:900; color: var(--primary);"><span>Your saving with Kelly Parker</span><span>£566</span></div>
+                    <div class="r-line"></div>
+                    <div class="r-total"><span>Total Due</span><span>£1,875</span></div>
+                </div>
+
+                <div class="spacer"></div>
+                <p style="margin:0 0 4px 0; font-weight:900;">Next step:</p>
+                <p class="muted" style="margin:0 0 6px 0;">Complete checkout on bakedtiles.co.uk</p>
+                <div>
+                    <a href="https://bakedtiles.co.uk/f95188" class="cta" style="display:block; text-align:center; width:100%; padding:18px 26px; font-size:18px; box-sizing:border-box;">Checkout now</a>
+                </div>
+                <p class="muted" style="margin:10px 0 2px 0; text-align:center;">or</p>
+                <p style="margin:0 0 8px 0; text-align:center; color: var(--primary); font-weight:800;">Authorise Kelly Parker to purchase for you</p>
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
+                    <a href="mailto:kelly@kellyparker.com?subject=Confirm%20Quote%20%23333333&body=Hi%20Kelly%2C%0A%0AI%27d%20like%20to%20confirm%20my%20quote%20%23333333.%0A%0AItems%3A%0A-%20Wall%20Tiles%20%E2%80%93%2020m%C2%B2%0A-%20Floor%20Tiles%20%E2%80%93%208m%C2%B2%0A-%20Adhesive%20%E2%80%93%204%20bags%0A-%20Grout%20%E2%80%93%203%20bags%0A%0ATotal%3A%20%C2%A31%2C875%0A%0AThanks!" style="flex:1 1 220px; text-align:center; padding:12px 20px; box-sizing:border-box; background:#16a34a; color:#ffffff !important; text-decoration:none; font-weight:800; border-radius:999px;">✅ Confirm quote</a>
+                    <a href="mailto:kelly@kellyparker.com?subject=Reject%20Quote%20%23333333&body=Hi%20Kelly%2C%0A%0AI%20won%E2%80%99t%20be%20proceeding%20with%20quote%20%23333333.%0A%0A(Optional)%20Reason%3A%20" style="flex:1 1 220px; text-align:center; padding:12px 20px; box-sizing:border-box; background:#dc2626; color:#ffffff !important; text-decoration:none; font-weight:800; border-radius:999px;">✖️ Reject quote</a>
+                </div>
+
+                <div class="muted" id="expiry-at" style="margin-top:8px;">Quote expires at —</div>
+                <div class="muted" id="quote-id" style="margin-top:4px;">Quote ID: <span style="font-weight:900; color:#333333;">#333333</span></div>
+
+                <div class="divider"></div>
+
+                <!-- Advisor removed from here (moved above pricing) -->
+                <p style="margin:12px 0 8px 0; font-weight:800;">Need more help?</p>
+                <div style="margin-bottom: 6px; display:flex; gap:10px; flex-wrap:wrap;">
+                    <a href="https://wa.me/?text=I%20have%20a%20question%20about%20my%20Quotu%20quote" target="_blank" class="cta-secondary" style="padding:8px 14px; display:inline-flex; align-items:center; gap:8px;">💬 WhatsApp</a>
+                    <a href="mailto:kelly@kellyparker.com?subject=Quote%20question" class="cta-secondary" style="padding:8px 14px; display:inline-flex; align-items:center; gap:8px;">✉️ Email</a>
+                </div>
+
+                <!-- Removed customer information block per request -->
+
+                
+
+                <!-- removed "Why customers" section per request -->
+            </div>
+
+            <div class="email-footer">
+                <p class="muted" style="margin:0 0 8px 0;">You received this because a quote was created on Quotu. © 2025 Quotu</p>
+                <p class="muted" style="margin:0;">
+                    <a href="#" style="color: var(--primary); text-decoration:none; font-weight:700;">Privacy Policy</a> ·
+                    <a href="#" style="color: var(--primary); text-decoration:none; font-weight:700;">Terms & Conditions</a>
+                </p>
+            </div>
+        </div>
+    </div>
+<script>
+// Simple countdown to 24h from now (preview). In production, set a fixed expiry.
+(function(){
+  const el = document.getElementById('timer');
+  const expiryText = document.getElementById('expiry-at');
+  const end = Date.now() + 24*60*60*1000;
+  function pad(n){ return n.toString().padStart(2,'0'); }
+  function tick(){
+    const now = Date.now();
+    const diff = Math.max(0, end - now);
+    const d = Math.floor(diff / 86_400_000);
+    const h = Math.floor((diff % 86_400_000) / 3_600_000);
+    const m = Math.floor((diff % 3_600_000) / 60_000);
+    const s = Math.floor((diff % 60_000) / 1000);
+    if (el) el.textContent = `${pad(d)}d ${pad(h)}h ${pad(m)}m ${pad(s)}s`;
+    if (expiryText) {
+      const at = new Date(end);
+      const atStr = at.toLocaleString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      expiryText.textContent = `Quote expires at ${atStr}`;
+    }
+    if (diff>0) requestAnimationFrame(tick);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>
+
+

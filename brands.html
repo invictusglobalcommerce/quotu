@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brands & Professionals Directory - Quotu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #fbcfe8 100%);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(236, 72, 153, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 16px 0;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            color: #ec4899;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #6b7280;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #ec4899;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #ec4899, #be185d);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(236, 72, 153, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #fbcfe8 100%);
+        }
+
+        .hero-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 900;
+            color: #1f2937;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #6b7280;
+            margin-bottom: 32px;
+            font-weight: 500;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 16px 24px;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            font-size: 16px;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #ec4899;
+            box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 20px;
+        }
+
+        /* Filter Tabs */
+        .filter-tabs {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding: 0 24px;
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .filter-tab {
+            padding: 12px 24px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            background: white;
+            color: #6b7280;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .filter-tab:hover, .filter-tab.active {
+            border-color: #ec4899;
+            background: #ec4899;
+            color: white;
+        }
+
+        /* Directory Content */
+        .directory {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 24px;
+        }
+
+        .directory-section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 16px;
+            color: #6b7280;
+            text-align: center;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Brands Grid */
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .brand-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f3f4f6;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .brand-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .brand-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: #f9fafb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .brand-info h3 {
+            font-size: 20px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 4px;
+        }
+
+        .brand-category {
+            color: #ec4899;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .brand-description {
+            color: #6b7280;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .brand-stats {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 16px;
+        }
+
+        .stars {
+            color: #fbbf24;
+            font-size: 16px;
+        }
+
+        .rating-text {
+            color: #6b7280;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .brand-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 10px 16px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            background: white;
+            color: #6b7280;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .action-btn.primary {
+            background: #ec4899;
+            color: white;
+            border-color: #ec4899;
+        }
+
+        .action-btn:hover {
+            background: #f9fafb;
+            border-color: #d1d5db;
+        }
+
+        .action-btn.primary:hover {
+            background: #be185d;
+            border-color: #be185d;
+        }
+
+        /* Professionals Grid */
+        .professionals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .professional-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f3f4f6;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-align: center;
+        }
+
+        .professional-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .professional-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 16px;
+            border: 3px solid #ec4899;
+        }
+
+        .professional-name {
+            font-size: 20px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 4px;
+        }
+
+        .professional-title {
+            color: #ec4899;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .professional-bio {
+            color: #6b7280;
+            margin-bottom: 16px;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .professional-specialties {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .specialty-tag {
+            background: #fdf2f8;
+            color: #be185d;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .professional-contact {
+            padding: 12px 16px;
+            background: #f9fafb;
+            border-radius: 8px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1f2937;
+            color: white;
+            padding: 60px 0 40px;
+            margin-top: 80px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: #ec4899;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #d1d5db;
+            text-decoration: none;
+            line-height: 1.6;
+        }
+
+        .footer-section a:hover {
+            color: #ec4899;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding-top: 24px;
+            color: #9ca3af;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .filter-tabs {
+                flex-wrap: wrap;
+                justify-content: flex-start;
+            }
+
+            .brands-grid, .professionals-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .brand-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .brand-stats {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <script>(function(){if(window.__DEV_BAR)return;window.__DEV_BAR=true;var b=document.createElement('div');b.style.cssText='position:fixed;top:0;left:0;right:0;background:#111827;color:#fff;padding:6px 10px;font-size:12px;z-index:5000;display:flex;gap:12px;align-items:center';b.innerHTML='<strong style="color:#fff">Dev:</strong> <a href="index.html" style="color:#f95188;text-decoration:none">Dashboard</a> | <a href="brand-admin.html" style="color:#f95188;text-decoration:none">Brand Admin</a> | <a href="brands.html" style="color:#f95188;text-decoration:none">Brands</a> | <a href="client.html" style="color:#f95188;text-decoration:none">Client</a> | <a href="email.html" style="color:#f95188;text-decoration:none">Email</a> | <a href="partners.html" style="color:#f95188;text-decoration:none">Partners</a> | <a href="pricing.html" style="color:#f95188;text-decoration:none">Pricing</a> | <a href="b2c.html" style="color:#f95188;text-decoration:none">B2C</a>';document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(b);});})();</script>
+    <!-- Shared Header -->
+    <div id="shared-header"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <h1>Brands & Professionals Directory</h1>
+            <p>Discover trusted brands and expert professionals for your next project</p>
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search brands, professionals, or specialties...">
+                <span class="search-icon">🔍</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">All</button>
+        <button class="filter-tab" data-filter="brands">Brands</button>
+        <button class="filter-tab" data-filter="professionals">Professionals</button>
+        <button class="filter-tab" data-filter="lighting">Lighting</button>
+        <button class="filter-tab" data-filter="furniture">Furniture</button>
+        <button class="filter-tab" data-filter="textiles">Textiles</button>
+    </div>
+
+    <!-- Directory Content -->
+    <div class="directory">
+        <!-- Featured Brands Section -->
+        <section class="directory-section" id="brands-section">
+            <h2 class="section-title">Featured Brands</h2>
+            <p class="section-subtitle">Trusted brands offering exclusive trade discounts through Quotu</p>
+            
+            <div class="brands-grid">
+                <div class="brand-card" data-category="brands lighting">
+                    <div class="brand-header">
+                        <div class="brand-logo">💡</div>
+                        <div class="brand-info">
+                            <h3>Modern Lighting Co.</h3>
+                            <span class="brand-category">Lighting & Fixtures</span>
+                        </div>
+                    </div>
+                    <p class="brand-description">Premium lighting solutions for modern homes and commercial spaces. Specializing in LED technology and smart home integration.</p>
+                    <div class="brand-stats">
+                        <div class="stat">📦 2,847 products</div>
+                        <div class="stat">🚚 Free delivery</div>
+                        <div class="stat">⚡ Smart home ready</div>
+                    </div>
+                    <div class="rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="rating-text">4.9 (2,847 reviews)</span>
+                    </div>
+                    <div class="brand-actions">
+                        <button class="action-btn">View Products</button>
+                        <button class="action-btn primary">Get Trade Access</button>
+                    </div>
+                </div>
+
+                <div class="brand-card" data-category="brands furniture">
+                    <div class="brand-header">
+                        <div class="brand-logo">🪑</div>
+                        <div class="brand-info">
+                            <h3>Eco Furniture</h3>
+                            <span class="brand-category">Sustainable Furniture</span>
+                        </div>
+                    </div>
+                    <p class="brand-description">Eco-friendly furniture made from reclaimed materials. Committed to sustainability without compromising on style or quality.</p>
+                    <div class="brand-stats">
+                        <div class="stat">🌱 Carbon neutral</div>
+                        <div class="stat">♻️ Recycled materials</div>
+                        <div class="stat">🏠 Made to order</div>
+                    </div>
+                    <div class="rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="rating-text">4.8 (1,923 reviews)</span>
+                    </div>
+                    <div class="brand-actions">
+                        <button class="action-btn">View Products</button>
+                        <button class="action-btn primary">Get Trade Access</button>
+                    </div>
+                </div>
+
+                <div class="brand-card" data-category="brands textiles">
+                    <div class="brand-header">
+                        <div class="brand-logo">🎨</div>
+                        <div class="brand-info">
+                            <h3>Artisan Textiles</h3>
+                            <span class="brand-category">Luxury Textiles</span>
+                        </div>
+                    </div>
+                    <p class="brand-description">Handcrafted textiles and soft furnishings. Each piece is unique, combining traditional techniques with contemporary design.</p>
+                    <div class="brand-stats">
+                        <div class="stat">✋ Handcrafted</div>
+                        <div class="stat">🎨 Custom designs</div>
+                        <div class="stat">📏 Made to measure</div>
+                    </div>
+                    <div class="rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="rating-text">4.9 (3,156 reviews)</span>
+                    </div>
+                    <div class="brand-actions">
+                        <button class="action-btn">View Products</button>
+                        <button class="action-btn primary">Get Trade Access</button>
+                    </div>
+                </div>
+
+                <div class="brand-card" data-category="brands">
+                    <div class="brand-header">
+                        <div class="brand-logo">🏠</div>
+                        <div class="brand-info">
+                            <h3>Smart Home Tech</h3>
+                            <span class="brand-category">Smart Technology</span>
+                        </div>
+                    </div>
+                    <p class="brand-description">Cutting-edge smart home technology and automation solutions. Making homes more efficient, secure, and comfortable.</p>
+                    <div class="brand-stats">
+                        <div class="stat">🔗 IoT compatible</div>
+                        <div class="stat">📱 App controlled</div>
+                        <div class="stat">🔧 Professional install</div>
+                    </div>
+                    <div class="rating">
+                        <div class="stars">★★★★☆</div>
+                        <span class="rating-text">4.6 (892 reviews)</span>
+                    </div>
+                    <div class="brand-actions">
+                        <button class="action-btn">View Products</button>
+                        <button class="action-btn primary">Get Trade Access</button>
+                    </div>
+                </div>
+
+                <div class="brand-card" data-category="brands">
+                    <div class="brand-header">
+                        <div class="brand-logo">🪟</div>
+                        <div class="brand-info">
+                            <h3>Window Works</h3>
+                            <span class="brand-category">Windows & Doors</span>
+                        </div>
+                    </div>
+                    <p class="brand-description">Premium windows, doors, and glazing solutions. Energy-efficient designs that enhance both aesthetics and performance.</p>
+                    <div class="brand-stats">
+                        <div class="stat">⚡ Energy efficient</div>
+                        <div class="stat">🔒 Security certified</div>
+                        <div class="stat">📐 Custom sizing</div>
+                    </div>
+                    <div class="rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="rating-text">4.7 (1,456 reviews)</span>
+                    </div>
+                    <div class="brand-actions">
+                        <button class="action-btn">View Products</button>
+                        <button class="action-btn primary">Get Trade Access</button>
+                    </div>
+                </div>
+
+                <div class="brand-card" data-category="brands">
+                    <div class="brand-header">
+                        <div class="brand-logo">🛁</div>
+                        <div class="brand-info">
+                            <h3>Bathroom Bliss</h3>
+                            <span class="brand-category">Bathroom Fixtures</span>
+                        </div>
+                    </div>
+                    <p class="brand-description">Luxury bathroom fixtures and fittings. From contemporary to classic, creating stunning bathroom spaces.</p>
+                    <div class="brand-stats">
+                        <div class="stat">🚿 Water saving</div>
+                        <div class="stat">✨ Luxury finish</div>
+                        <div class="stat">🛠️ Easy install</div>
+                    </div>
+                    <div class="rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="rating-text">4.8 (2,134 reviews)</span>
+                    </div>
+                    <div class="brand-actions">
+                        <button class="action-btn">View Products</button>
+                        <button class="action-btn primary">Get Trade Access</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Professionals Section -->
+        <section class="directory-section" id="professionals-section">
+            <h2 class="section-title">Expert Professionals</h2>
+            <p class="section-subtitle">Trusted professionals ready to help with your project</p>
+            
+            <div class="professionals-grid">
+                <div class="professional-card" data-category="professionals">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face" alt="Alex Johnson" class="professional-avatar">
+                    <h3 class="professional-name">Alex Johnson</h3>
+                    <p class="professional-title">Interior Designer</p>
+                    <p class="professional-bio">Specializing in modern residential design with over 8 years of experience. Passionate about creating functional, beautiful spaces.</p>
+                    <div class="professional-specialties">
+                        <span class="specialty-tag">Residential</span>
+                        <span class="specialty-tag">Modern</span>
+                        <span class="specialty-tag">Space Planning</span>
+                    </div>
+                    <div class="professional-contact">📧 alex@designstudio.com</div>
+                </div>
+
+                <div class="professional-card" data-category="professionals">
+                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face" alt="Sarah Chen" class="professional-avatar">
+                    <h3 class="professional-name">Sarah Chen</h3>
+                    <p class="professional-title">Lighting Specialist</p>
+                    <p class="professional-bio">Expert in both residential and commercial lighting design. Certified in smart home integration and energy-efficient solutions.</p>
+                    <div class="professional-specialties">
+                        <span class="specialty-tag">Lighting Design</span>
+                        <span class="specialty-tag">Smart Home</span>
+                        <span class="specialty-tag">Commercial</span>
+                    </div>
+                    <div class="professional-contact">📧 sarah@lightingpro.com</div>
+                </div>
+
+                <div class="professional-card" data-category="professionals">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face" alt="Michael Rodriguez" class="professional-avatar">
+                    <h3 class="professional-name">Michael Rodriguez</h3>
+                    <p class="professional-title">Project Manager</p>
+                    <p class="professional-bio">Experienced project manager with expertise in coordinating complex home renovation projects from start to finish.</p>
+                    <div class="professional-specialties">
+                        <span class="specialty-tag">Project Management</span>
+                        <span class="specialty-tag">Renovation</span>
+                        <span class="specialty-tag">Coordination</span>
+                    </div>
+                    <div class="professional-contact">📧 michael@pmpro.com</div>
+                </div>
+
+                <div class="professional-card" data-category="professionals">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face" alt="Emma Thompson" class="professional-avatar">
+                    <h3 class="professional-name">Emma Thompson</h3>
+                    <p class="professional-title">Color Consultant</p>
+                    <p class="professional-bio">Specialized color consultant helping clients create cohesive color schemes that enhance their living spaces.</p>
+                    <div class="professional-specialties">
+                        <span class="specialty-tag">Color Theory</span>
+                        <span class="specialty-tag">Paint Selection</span>
+                        <span class="specialty-tag">Mood Boards</span>
+                    </div>
+                    <div class="professional-contact">📧 emma@colorconsultant.com</div>
+                </div>
+
+                <div class="professional-card" data-category="professionals">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face" alt="David Park" class="professional-avatar">
+                    <h3 class="professional-name">David Park</h3>
+                    <p class="professional-title">Furniture Specialist</p>
+                    <p class="professional-bio">Expert in furniture selection and space planning. Specializing in both contemporary and traditional styles.</p>
+                    <div class="professional-specialties">
+                        <span class="specialty-tag">Furniture</span>
+                        <span class="specialty-tag">Space Planning</span>
+                        <span class="specialty-tag">Traditional</span>
+                    </div>
+                    <div class="professional-contact">📧 david@furnitureexpert.com</div>
+                </div>
+
+                <div class="professional-card" data-category="professionals">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop&crop=face" alt="Lisa Wang" class="professional-avatar">
+                    <h3 class="professional-name">Lisa Wang</h3>
+                    <p class="professional-title">Textile Designer</p>
+                    <p class="professional-bio">Creative textile designer with expertise in custom fabrics, window treatments, and soft furnishings.</p>
+                    <div class="professional-specialties">
+                        <span class="specialty-tag">Textiles</span>
+                        <span class="specialty-tag">Custom Design</span>
+                        <span class="specialty-tag">Window Treatments</span>
+                    </div>
+                    <div class="professional-contact">📧 lisa@textiledesign.com</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Shared Footer -->
+    <div id="shared-footer"></div>
+
+    <script>
+      // inject shared header/footer
+      (async function(){
+        try {
+          const [headerRes, footerRes] = await Promise.all([
+            fetch('components/header.html'),
+            fetch('components/footer.html')
+          ]);
+          if (headerRes.ok) {
+            document.getElementById('shared-header').innerHTML = await headerRes.text();
+          }
+          if (footerRes.ok) {
+            document.getElementById('shared-footer').innerHTML = await footerRes.text();
+          }
+        } catch(e) { console.warn('Shared components failed to load', e); }
+      })();
+
+      // Fallback for local file viewing
+      (function(){
+        function injectFallback(){
+          const headerHost = document.getElementById('shared-header');
+          const footerHost = document.getElementById('shared-footer');
+          if (headerHost && headerHost.innerHTML.trim()==='') headerHost.innerHTML = '<div style="padding:12px 16px;background:#fff;border-bottom:1px solid #eee">Quotu</div>';
+          if (footerHost && footerHost.innerHTML.trim()==='') footerHost.innerHTML = '<div style="padding:24px;text-align:center;background:linear-gradient(135deg,#f95188,#ff6a9d);color:#fff">&copy; 2025 Quotu.</div>';
+        }
+        if (location.protocol==='file:'){ window.addEventListener('DOMContentLoaded', ()=>setTimeout(injectFallback,50)); }
+      })();
+    </script>
+
+    <script>
+        // Filter functionality
+        const filterTabs = document.querySelectorAll('.filter-tab');
+        const brandCards = document.querySelectorAll('.brand-card');
+        const professionalCards = document.querySelectorAll('.professional-card');
+        const searchInput = document.querySelector('.search-input');
+
+        filterTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                filterTabs.forEach(t => t.classList.remove('active'));
+                // Add active class to clicked tab
+                tab.classList.add('active');
+
+                const filter = tab.dataset.filter;
+
+                // Show/hide sections based on filter
+                const brandsSection = document.getElementById('brands-section');
+                const professionalsSection = document.getElementById('professionals-section');
+
+                if (filter === 'all') {
+                    brandsSection.style.display = 'block';
+                    professionalsSection.style.display = 'block';
+                } else if (filter === 'brands') {
+                    brandsSection.style.display = 'block';
+                    professionalsSection.style.display = 'none';
+                } else if (filter === 'professionals') {
+                    brandsSection.style.display = 'none';
+                    professionalsSection.style.display = 'block';
+                }
+
+                // Filter individual cards
+                const allCards = [...brandCards, ...professionalCards];
+                allCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category.includes(filter)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Search functionality
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const allCards = [...brandCards, ...professionalCards];
+
+            allCards.forEach(card => {
+                const cardText = card.textContent.toLowerCase();
+                if (cardText.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

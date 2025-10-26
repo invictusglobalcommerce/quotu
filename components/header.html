@@ -1,0 +1,57 @@
+<style>
+  .global-ticker{position:fixed;top:0;left:0;right:0;background:#f95188;color:#fff;overflow:hidden;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,0.15);z-index:1100}
+  .global-ticker-track{display:inline-block;padding:8px 0;animation:global-ticker-scroll 48s linear infinite}
+  .global-ticker-item{display:inline-flex;align-items:center;gap:10px;font-weight:900;font-size:13px;letter-spacing:.3px;margin-right:40px}
+  .global-ticker-item .dot{width:6px;height:6px;background:#fff;border-radius:999px;display:inline-block}
+  @keyframes global-ticker-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+  .global-header{position:fixed;top:36px;left:0;right:0;padding:16px 32px;background:#fff;z-index:1099;border-bottom:1px solid rgba(0,0,0,0.06);backdrop-filter:saturate(180%) blur(12px);box-shadow:0 4px 18px rgba(0,0,0,0.06)}
+  .global-header-content{display:flex;align-items:center;justify-content:space-between;max-width:1400px;margin:0 auto;gap:12px}
+  .global-logo{font-size:44px;font-weight:900;color:#f95188;letter-spacing:-1px;text-decoration:none;line-height:1}
+  .global-logo-sub{font-size:12px;font-weight:700;color:#6b7280;line-height:1;margin-top:2px}
+  .global-nav{display:flex;gap:24px;align-items:center}
+  .global-nav a{ text-decoration:none;color:#1a1a1a;font-weight:600;font-size:14px;transition:all .3s ease;position:relative;padding:8px 16px;border-radius:8px }
+  .global-nav a:hover{ color:#f95188; background:rgba(249,81,136,0.05) }
+  .global-nav a.active{ color:#f95188; background:rgba(249,81,136,0.1) }
+  .global-cta{ padding:14px 28px; background:linear-gradient(135deg,#f95188,#e63d73); color:#fff; border:none; border-radius:12px; font-weight:700; font-size:14px; text-decoration:none; display:inline-block; box-shadow:0 4px 15px rgba(249,81,136,.3) }
+  .global-cta:hover{ background:#e63d73 }
+  @media (max-width:768px){ .global-header{top:36px;padding:10px 12px} .global-logo{font-size:28px} .global-nav{display:flex;gap:8px} .global-nav a{padding:6px 10px;font-size:12px} .global-cta, .global-nav .cta-button{padding:10px 14px !important;font-size:14px !important;border-radius:999px !important} }
+</style>
+
+<div class="global-ticker">
+  <div class="global-ticker-track">
+    <span class="global-ticker-item"><span class="dot"></span> <strong>Start from no monthly fee</strong></span>
+    <span class="global-ticker-item"><span class="dot"></span> <strong>B2B2C Made Simple</strong></span>
+    <span class="global-ticker-item"><span class="dot"></span> <strong>Partners not affiliates</strong></span>
+    <span class="global-ticker-item"><span class="dot"></span> <strong>B2B2C Made Simple</strong></span>
+    <span class="global-ticker-item"><span class="dot"></span> <strong>Free trial — no commitment required for 7 days</strong></span>
+    <span class="global-ticker-item"><span class="dot"></span> <strong>B2B2C Made Simple</strong></span>
+    <span class="global-ticker-item"><span class="dot"></span> <strong>Made for brands</strong></span>
+    <span class="global-ticker-item"><span class="dot"></span> <strong>B2B2C Made Simple</strong></span>
+    <span class="global-ticker-item"><span class="dot"></span> <strong>Serve your trade</strong></span>
+    <span class="global-ticker-item"><span class="dot"></span> <strong>B2B2C Made Simple</strong></span>
+    <span class="global-ticker-item"><span class="dot"></span> <strong>Close more deals</strong></span>
+    <span class="global-ticker-item"><span class="dot"></span> <strong>B2B2C Made Simple</strong></span>
+    <span class="global-ticker-item"><span class="dot"></span> <strong>Streamline admin</strong></span>
+    <span class="global-ticker-item"><span class="dot"></span> <strong>B2B2C Made Simple</strong></span>
+    <span class="global-ticker-item"><span class="dot"></span> <strong>No development required</strong></span>
+    <span class="global-ticker-item"><span class="dot"></span> <strong>B2B2C Made Simple</strong></span>
+  </div>
+  </div>
+
+<header class="global-header">
+  <div class="global-header-content">
+    <div>
+      <a href="b2c.html" class="global-logo">Quotu</a>
+      <div class="global-logo-sub">“Kwoh-too”</div>
+    </div>
+    <nav class="global-nav">
+      <a href="b2c.html">Home</a>
+      <a href="partners.html">Why Quotu</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="#about">About</a>
+      <a href="b2c.html" class="global-cta">Retrieve Quote</a>
+    </nav>
+  </div>
+</header>
+

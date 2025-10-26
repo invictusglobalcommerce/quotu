@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+    <meta name="description" content="Why Quotu - Turn your trade network into a measurable, scalable sales channel." />
+    <title>Why Quotu - Partners</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #f95188;
+            --primary-dark: #e63d73;
+            --primary-light: #ff6a9d;
+            --white: #ffffff;
+            --black: #1a1a1a;
+            --gray: #666666;
+            --light-gray: #f5f5f5;
+            --shadow: 0 8px 30px rgba(249, 81, 136, 0.15);
+            --shadow-lg: 0 20px 60px rgba(249, 81, 136, 0.2);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--white);
+            color: var(--black);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 16px 32px;
+            background: var(--white);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            backdrop-filter: saturate(180%) blur(12px);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: -1px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .desktop-nav {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            background: rgba(249, 81, 136, 0.05);
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+            background: rgba(249, 81, 136, 0.1);
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(249, 81, 136, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(249, 81, 136, 0.4);
+        }
+
+        .hero-section {
+            padding: 150px 40px 100px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-section h1 {
+            font-size: clamp(48px, 8vw, 96px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            letter-spacing: -2px;
+        }
+
+        .hero-section p {
+            font-size: clamp(18px, 3vw, 28px);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(16px, 2.5vw, 22px) !important;
+            margin-bottom: 50px !important;
+            opacity: 0.8 !important;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Quick Navigation */
+        .quick-nav {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .quick-nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 30px 40px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            text-decoration: none;
+            color: var(--white);
+            transition: all 0.3s ease;
+            min-width: 180px;
+        }
+
+        .quick-nav-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-emoji {
+            font-size: 40px;
+            display: block;
+        }
+
+        .nav-text {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .divider-line {
+            text-align: center;
+            margin: 80px 0;
+            color: var(--primary);
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 8px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+
+        .audience-section {
+            margin-bottom: 120px;
+            padding: 60px;
+            background: linear-gradient(135deg, #fafafa 0%, #ffffff 100%);
+            border-radius: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .audience-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(249, 81, 136, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .audience-section::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .audience-header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .audience-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .audience-title {
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 900;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .audience-subtitle {
+            font-size: 22px;
+            color: var(--gray);
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .stat-highlight {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            margin-top: 30px;
+            padding: 25px 45px;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(249, 81, 136, 0.15);
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .benefits-list {
+            display: grid;
+            gap: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 25px;
+            align-items: start;
+            padding: 30px;
+            background: var(--white);
+            border: 2px solid transparent;
+            border-radius: 20px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefit-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .benefit-item:hover::before {
+            opacity: 1;
+        }
+
+        .benefit-item:hover {
+            border-color: var(--primary);
+            transform: translateX(12px) translateY(-4px);
+            box-shadow: 0 20px 60px rgba(249, 81, 136, 0.2);
+        }
+
+        .benefit-emoji {
+            font-size: 36px;
+            flex-shrink: 0;
+            line-height: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .benefit-item:hover .benefit-emoji {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .benefit-content h4 {
+            font-size: 19px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--black);
+            letter-spacing: -0.3px;
+        }
+
+        .benefit-content p {
+            color: var(--gray);
+            line-height: 1.8;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .summary-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 100px 60px;
+            border-radius: 32px;
+            text-align: center;
+            margin: 100px 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(249, 81, 136, 0.3);
+        }
+
+        .summary-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: floatBig 20s ease-in-out infinite;
+        }
+
+        @keyframes floatBig {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(100px, 50px) scale(1.1); }
+        }
+
+        .summary-section h2 {
+            font-size: clamp(36px, 6vw, 64px);
+            font-weight: 900;
+            margin-bottom: 30px;
+            letter-spacing: -2px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .summary-section p {
+            font-size: clamp(20px, 3vw, 28px);
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto 20px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 2;
+            font-weight: 500;
+        }
+
+        .b2b2c-tag {
+            display: inline-block;
+            padding: 20px 50px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50px;
+            font-size: 28px;
+            font-weight: 900;
+            margin-top: 40px;
+            position: relative;
+            z-index: 2;
+            letter-spacing: 2px;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Stats Banner */
+        .stats-banner {
+            margin: 100px 0;
+            padding: 80px 40px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="none"/><circle cx="10" cy="10" r="2" fill="rgba(249,81,136,0.1)"/><circle cx="50" cy="50" r="2" fill="rgba(249,81,136,0.1)"/><circle cx="90" cy="30" r="2" fill="rgba(249,81,136,0.1)"/></svg>');
+            opacity: 0.5;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(249, 81, 136, 0.3);
+        }
+
+        .stat-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .stat-value {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #ffffff 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-desc {
+            font-size: 14px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 80px 40px;
+            background: var(--light-gray);
+            border-radius: 32px;
+            margin-bottom: 80px;
+        }
+
+        .cta-section h2 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 900;
+            margin-bottom: 20px;
+            color: var(--black);
+            letter-spacing: -1px;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            color: var(--gray);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 20px 50px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .cta-primary {
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .cta-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .cta-secondary {
+            background: var(--white);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .cta-secondary:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .footer {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 60px 40px 30px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        /* Alternating colors for sections */
+        .audience-section:nth-child(odd) {
+            background: linear-gradient(135deg, #fff5f8 0%, #ffffff 100%);
+        }
+
+        .audience-section:nth-child(even) {
+            background: linear-gradient(135deg, #f0f4ff 0%, #ffffff 100%);
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 15px 20px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .hero-section {
+                padding: 120px 20px 80px;
+            }
+
+            .container {
+                padding: 60px 20px;
+            }
+
+            .audience-section {
+                padding: 40px 20px;
+            }
+
+            .quick-nav {
+                flex-direction: column;
+            }
+
+            .quick-nav-btn {
+                width: 100%;
+            }
+
+            .benefit-item {
+                flex-direction: row;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .benefit-item:hover {
+                transform: translateY(-4px);
+            }
+
+            .benefit-emoji {
+                font-size: 28px;
+            }
+
+            .summary-section {
+                padding: 60px 30px;
+            }
+
+            .b2b2c-tag {
+                font-size: 20px;
+                padding: 15px 30px;
+            }
+
+            .stat-highlight {
+                padding: 20px 30px;
+            }
+
+            .stat-number {
+                font-size: 36px;
+            }
+
+            .stats-banner {
+                padding: 50px 20px;
+                margin: 60px 0;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .stat-card {
+                padding: 25px 15px;
+            }
+
+            .stat-value {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <script>(function(){if(window.__DEV_BAR)return;window.__DEV_BAR=true;var b=document.createElement('div');b.style.cssText='position:fixed;top:0;left:0;right:0;background:#111827;color:#fff;padding:6px 10px;font-size:12px;z-index:5000;display:flex;gap:12px;align-items:center';b.innerHTML='<strong style="color:#fff">Dev:</strong> <a href="index.html" style="color:#f95188;text-decoration:none">Dashboard</a> | <a href="brand-admin.html" style="color:#f95188;text-decoration:none">Brand Admin</a> | <a href="brands.html" style="color:#f95188;text-decoration:none">Brands</a> | <a href="client.html" style="color:#f95188;text-decoration:none">Client</a> | <a href="email.html" style="color:#f95188;text-decoration:none">Email</a> | <a href="partners.html" style="color:#f95188;text-decoration:none">Partners</a> | <a href="pricing.html" style="color:#f95188;text-decoration:none">Pricing</a> | <a href="b2c.html" style="color:#f95188;text-decoration:none">B2C</a>';document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(b);});})();</script>
+    <!-- Shared Header -->
+    <div id="shared-header"></div>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Why Quotu</h1>
+            <p>Turn your trade network into a measurable, scalable sales channel — all within Shopify.</p>
+            <p class="hero-subtitle">Target customers when they're buying adjacent relevant products with relevant ads and offers to drive your sales growth.</p>
+            
+            <!-- Quick Navigation -->
+            <div class="quick-nav">
+                <a href="#brands" class="quick-nav-btn">
+                    <span class="nav-emoji">🏢</span>
+                    <span class="nav-text">For Brands</span>
+                </a>
+                <a href="#trade" class="quick-nav-btn">
+                    <span class="nav-emoji">🛠️</span>
+                    <span class="nav-text">For Trade Pros</span>
+                </a>
+                <a href="#network-marketing" class="quick-nav-btn">
+                    <span class="nav-emoji">🌟</span>
+                    <span class="nav-text">Influencers</span>
+                </a>
+                <a href="#customers" class="quick-nav-btn">
+                    <span class="nav-emoji">🛍️</span>
+                    <span class="nav-text">For Customers</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- FOR BRANDS -->
+        <div class="audience-section" id="brands">
+            <div class="audience-header">
+                <div class="audience-icon">🏢</div>
+                <h2 class="audience-title">For Brands</h2>
+                <p class="audience-subtitle">Empower your trade network to drive measurable sales.</p>
+                <div class="stat-highlight">
+                    <span class="stat-number">2-3×</span>
+                    <span class="stat-label">Conversion Uplift</span>
+                </div>
+            </div>
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <div class="benefit-emoji">🧑‍🤝‍🧑</div>
+                    <div class="benefit-content">
+                        <h4>An army of advocates</h4>
+                        <p>Empower interior designers, installers, and trade professionals to act as your extended salesforce.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">🧩</div>
+                    <div class="benefit-content">
+                        <h4>Unified tech stack</h4>
+                        <p>Run quoting, affiliate tracking, and trade pricing directly inside Shopify — no extra systems.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">⏱️</div>
+                    <div class="benefit-content">
+                        <h4>Reduced admin overhead</h4>
+                        <p>Eliminate manual trade orders, quote reconciliation, and spreadsheet management.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">💾</div>
+                    <div class="benefit-content">
+                        <h4>End-customer visibility</h4>
+                        <p>Capture data on who ultimately buys, enriching your CRM and marketing audiences.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">🧠</div>
+                    <div class="benefit-content">
+                        <h4>Conversion uplift</h4>
+                        <p>Clients are 2–3× more likely to purchase when their professional specifies the products.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">🔒</div>
+                    <div class="benefit-content">
+                        <h4>Reduced risk of de-speccing</h4>
+                        <p>Keep your products in the final project, preventing substitutions or lost sales.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">✅</div>
+                    <div class="benefit-content">
+                        <h4>Close more deals</h4>
+                        <p>Trade professionals can quote and transact instantly — no lost momentum or friction.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">🤝</div>
+                    <div class="benefit-content">
+                        <h4>Stronger trade relationships</h4>
+                        <p>Equip professionals with tools that make them more loyal, efficient brand partners.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">🚀</div>
+                    <div class="benefit-content">
+                        <h4>Scale trade sales globally</h4>
+                        <p>Works seamlessly with Shopify Markets and multi-currency.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">🧾</div>
+                    <div class="benefit-content">
+                        <h4>Data-driven insights</h4>
+                        <p>See which trade partners, projects, and product types drive the most downstream sales.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">💬</div>
+                    <div class="benefit-content">
+                        <h4>Co-marketing opportunities</h4>
+                        <p>Showcase trade projects, grow community visibility, and strengthen brand trust.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">🎯</div>
+                    <div class="benefit-content">
+                        <h4>Network Marketing & Data Intelligence</h4>
+                        <p>Target customers when they're buying adjacent relevant products with relevant ads and offers to drive your sales growth. Aggregate data to create powerful marketing insights and automated professional outreach.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Banner -->
+        <div class="stats-banner">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-value">10,000+</div>
+                    <div class="stat-desc">Active Quotes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏢</div>
+                    <div class="stat-value">500+</div>
+                    <div class="stat-desc">Partner Brands</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-value">2,500+</div>
+                    <div class="stat-desc">Trade Professionals</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-value">£5M+</div>
+                    <div class="stat-desc">Sales Driven</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider-line">⸻</div>
+
+        <!-- FOR TRADE PROFESSIONALS -->
+        <div class="audience-section" id="trade">
+            <div class="audience-header">
+                <div class="audience-icon">🛠️</div>
+                <h2 class="audience-title">For Trade Professionals</h2>
+                <p class="audience-subtitle">Turn your expertise into income — without the admin.</p>
+            </div>
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <div class="benefit-emoji">💸</div>
+                    <div class="benefit-content">
+                        <h4>Earn commission automatically</h4>
+                        <p>Get paid when clients buy directly from your quotes — even if they purchase later.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">⚙️</div>
+                    <div class="benefit-content">
+                        <h4>Streamlined admin</h4>
+                        <p>Log and confirm quotes easily, track conversion, and receive notifications of client purchases.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">🧾</div>
+                    <div class="benefit-content">
+                        <h4>Professional, branded quotes</h4>
+                        <p>Impress clients with polished project proposals that link directly to checkout.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">🔗</div>
+                    <div class="benefit-content">
+                        <h4>Embed products anywhere</h4>
+                        <p>Add products or full projects to Pinterest boards, digital moodboards, or presentations.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">📈</div>
+                    <div class="benefit-content">
+                        <h4>Co-marketing & exposure</h4>
+                        <p>Feature projects in partnership with brands for added credibility and reach.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">💼</div>
+                    <div class="benefit-content">
+                        <h4>Business growth</h4>
+                        <p>Access new revenue streams from trusted brands, build repeat clients, and scale professional influence.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">📊</div>
+                    <div class="benefit-content">
+                        <h4>Analytics & visibility</h4>
+                        <p>Understand which products or styles perform best and tailor future proposals.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">🏷️</div>
+                    <div class="benefit-content">
+                        <h4>Easy confirmation / logging</h4>
+                        <p>Keep every project's quote and outcome stored in one place for compliance and reporting.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">🤝</div>
+                    <div class="benefit-content">
+                        <h4>Brand credibility</h4>
+                        <p>Gain respect from clients and peers by aligning with official retailer programs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider-line">⸻</div>
+
+        <!-- FOR INFLUENCERS & SPECIALISTS -->
+        <div class="audience-section" id="network-marketing">
+            <div class="audience-header">
+                <div class="audience-icon">🌟</div>
+                <h2 class="audience-title">For Influencers & Specialists</h2>
+                <p class="audience-subtitle">Help other B2C users while earning from your expertise and recommendations.</p>
+                <div class="stat-highlight">
+                    <span class="stat-number">Earn</span>
+                    <span class="stat-label">From Helping Others</span>
+                </div>
+            </div>
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <div class="benefit-emoji">💰</div>
+                    <div class="benefit-content">
+                        <h4>Earn from recommendations</h4>
+                        <p>Get paid when customers purchase products you recommend or help them discover through the platform.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">🤝</div>
+                    <div class="benefit-content">
+                        <h4>Help B2C users directly</h4>
+                        <p>Use the platform to assist other customers with their projects while building your reputation and income.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">📱</div>
+                    <div class="benefit-content">
+                        <h4>Social media integration</h4>
+                        <p>Share product recommendations and project ideas across your social channels with direct earning links.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">🎯</div>
+                    <div class="benefit-content">
+                        <h4>Specialist expertise</h4>
+                        <p>Leverage your specialized knowledge in interior design, home improvement, or lifestyle to guide customer decisions.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">📊</div>
+                    <div class="benefit-content">
+                        <h4>Track your impact</h4>
+                        <p>See exactly how your recommendations translate to sales and customer satisfaction metrics.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">🏆</div>
+                    <div class="benefit-content">
+                        <h4>Build authority</h4>
+                        <p>Establish yourself as a trusted expert in your field while earning from your knowledge and recommendations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider-line">⸻</div>
+
+        <!-- FOR END CUSTOMERS -->
+        <div class="audience-section" id="customers">
+            <div class="audience-header">
+                <div class="audience-icon">🛍️</div>
+                <h2 class="audience-title">For End Customers</h2>
+                <p class="audience-subtitle">Shop confidently through your professional — simple, transparent, official.</p>
+            </div>
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <div class="benefit-emoji">⚡</div>
+                    <div class="benefit-content">
+                        <h4>Time-saving convenience</h4>
+                        <p>Buy everything your professional recommends in one link or QR code.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">💰</div>
+                    <div class="benefit-content">
+                        <h4>Shared trade benefits</h4>
+                        <p>Enjoy part of the trade discount while your designer or installer earns fair commission.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">🛒</div>
+                    <div class="benefit-content">
+                        <h4>Smooth checkout</h4>
+                        <p>Buy directly through the brand — official, authentic, and covered by full warranty.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">🔍</div>
+                    <div class="benefit-content">
+                        <h4>Visibility & control</h4>
+                        <p>Track purchases and deliveries directly with the brand while staying aligned with your professional.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">💬</div>
+                    <div class="benefit-content">
+                        <h4>Transparency</h4>
+                        <p>Clear, professional pricing and purchase flow — no hidden mark-ups.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">❤️</div>
+                    <div class="benefit-content">
+                        <h4>Relationship respect</h4>
+                        <p>Purchase through your designer's curated route, keeping the professional relationship intact.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-emoji">🧠</div>
+                    <div class="benefit-content">
+                        <h4>Reduced risk of error</h4>
+                        <p>Everything has been vetted, specified, and approved by your professional — fewer mistakes, no mismatched items.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SUMMARY -->
+        <div class="summary-section">
+            <div class="audience-icon" style="filter: brightness(0) invert(1);">🧭</div>
+            <h2>In Summary</h2>
+            <p>Quotu connects brands, trade professionals, and clients in one transparent ecosystem — turning every quote into a conversion.</p>
+            <div class="b2b2c-tag">B2B2C simplified.</div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h2>Ready to Transform Your Business?</h2>
+            <p>Join hundreds of brands and professionals already using Quotu to drive sales and build relationships.</p>
+            <div class="cta-buttons">
+                <a href="mailto:hello@quotu.com" class="cta-btn cta-primary">
+                    Get Started →
+                </a>
+                <a href="b2c.html" class="cta-btn cta-secondary">
+                    See Demo
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shared Footer -->
+    <div id="shared-footer"></div>
+
+    <script>
+      // inject shared header/footer
+      (async function(){
+        try {
+          const [headerRes, footerRes] = await Promise.all([
+            fetch('components/header.html'),
+            fetch('components/footer.html')
+          ]);
+          if (headerRes.ok) {
+            document.getElementById('shared-header').innerHTML = await headerRes.text();
+          }
+          if (footerRes.ok) {
+            document.getElementById('shared-footer').innerHTML = await footerRes.text();
+          }
+        } catch(e) { console.warn('Shared components failed to load', e); }
+      })();
+
+      // Fallback for local file viewing
+      (function(){
+        function injectFallback(){
+          const headerHost = document.getElementById('shared-header');
+          const footerHost = document.getElementById('shared-footer');
+          if (headerHost && headerHost.innerHTML.trim()==='') headerHost.innerHTML = '<div style="padding:12px 16px;background:#fff;border-bottom:1px solid #eee">Quotu</div>';
+          if (footerHost && footerHost.innerHTML.trim()==='') footerHost.innerHTML = '<div style="padding:24px;text-align:center;background:linear-gradient(135deg,#f95188,#ff6a9d);color:#fff">&copy; 2025 Quotu.</div>';
+        }
+        if (location.protocol==='file:'){ window.addEventListener('DOMContentLoaded', ()=>setTimeout(injectFallback,50)); }
+      })();
+    </script>
+</body>
+</html>
